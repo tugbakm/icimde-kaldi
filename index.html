@@ -1,3 +1,4 @@
+
 <!doctype html>
 <html lang="tr">
 <head>
@@ -6,28 +7,194 @@
 <title>İçimde Kaldı — Anonim paylaşım</title>
 <style>
 :root{--bg:#f6f3ff;--ink:#29243a;--muted:#716b83;--card:#fff;--purple:#7558c8;--soft:#eee8ff;--line:#e8e1f4}
-*{box-sizing:border-box}body{margin:0;background:linear-gradient(145deg,#f7f4ff,#fff8f2);color:var(--ink);font:16px/1.5 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
-header{padding:34px 18px 22px;text-align:center}header .logo{font-size:14px;letter-spacing:.12em;text-transform:uppercase;color:var(--purple);font-weight:800}h1{font-size:clamp(30px,6vw,48px);line-height:1.08;margin:12px 0}header p{max-width:520px;margin:12px auto;color:var(--muted)}main{width:min(720px,calc(100% - 28px));margin:0 auto 50px}.card{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:20px;margin:16px 0;box-shadow:0 8px 28px #49336b0a}label{display:block;font-weight:700;margin-bottom:10px}textarea{width:100%;min-height:120px;resize:vertical;border:1px solid #ddd4ef;border-radius:14px;padding:14px;font:inherit;outline:none}textarea:focus{border-color:var(--purple);box-shadow:0 0 0 3px #7558c81c}.row{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:12px;color:var(--muted);font-size:13px}button{border:0;border-radius:999px;padding:11px 18px;background:var(--purple);color:white;font:inherit;font-weight:700;cursor:pointer}button:disabled{opacity:.45;cursor:not-allowed}.notice{font-size:13px;color:var(--muted);background:var(--soft);border-radius:12px;padding:12px;margin-top:12px}.feed-title{display:flex;justify-content:space-between;align-items:center;margin:24px 4px 8px}.feed-title h2{font-size:20px;margin:0}.post{white-space:pre-wrap;overflow-wrap:anywhere;font-size:17px;margin:0 0 14px}.post-meta{font-size:12px;color:var(--muted);margin-bottom:10px}.reactions{display:flex;gap:8px;flex-wrap:wrap}.reaction{background:#f4f0fb;color:#5b477e;padding:8px 12px;font-size:13px}.reaction.active{background:#e3d9ff;outline:1px solid #b6a0ed}.empty{text-align:center;color:var(--muted);padding:24px}.footer{text-align:center;color:var(--muted);font-size:12px;padding:12px}.toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:#29243a;color:#fff;padding:12px 18px;border-radius:14px;display:none;max-width:90%;text-align:center}
+*{box-sizing:border-box}
+body{margin:0;background:linear-gradient(145deg,#f7f4ff,#fff8f2);color:var(--ink);font:16px/1.5 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+header{padding:34px 18px 22px;text-align:center}
+header .logo{font-size:14px;letter-spacing:.12em;text-transform:uppercase;color:var(--purple);font-weight:800}
+h1{font-size:clamp(30px,6vw,48px);line-height:1.08;margin:12px 0}
+header p{max-width:520px;margin:12px auto;color:var(--muted)}
+main{width:min(720px,calc(100% - 28px));margin:0 auto 50px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:20px;margin:16px 0;box-shadow:0 8px 28px #49336b0a}
+label{display:block;font-weight:700;margin-bottom:10px}
+textarea{width:100%;min-height:120px;resize:vertical;border:1px solid #ddd4ef;border-radius:14px;padding:14px;font:inherit;outline:none}
+textarea:focus{border-color:var(--purple);box-shadow:0 0 0 3px #7558c81c}
+.row{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:12px;color:var(--muted);font-size:13px}
+button{border:0;border-radius:999px;padding:11px 18px;background:var(--purple);color:white;font:inherit;font-weight:700;cursor:pointer}
+button:disabled{opacity:.45;cursor:not-allowed}
+.notice{font-size:13px;color:var(--muted);background:var(--soft);border-radius:12px;padding:12px;margin-top:12px}
+.feed-title{display:flex;justify-content:space-between;align-items:center;margin:24px 4px 8px}
+.feed-title h2{font-size:20px;margin:0}
+.post{white-space:pre-wrap;overflow-wrap:anywhere;font-size:17px;margin:0 0 14px}
+.post-meta{font-size:12px;color:var(--muted);margin-bottom:10px}
+.reactions{display:flex;gap:8px;flex-wrap:wrap}
+.reaction{background:#f4f0fb;color:#5b477e;padding:8px 12px;font-size:13px}
+.empty{text-align:center;color:var(--muted);padding:24px}
+.footer{text-align:center;color:var(--muted);font-size:12px;padding:12px}
+.toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:#29243a;color:#fff;padding:12px 18px;border-radius:14px;display:none;max-width:90%;text-align:center}
 </style>
 </head>
 <body>
-<header><div class="logo">✦ İçimde Kaldı</div><h1>Bazen yazmak,<br>biraz hafifletir.</h1><p>İçinde tuttuğun bir düşünceyi, isimsizce bırak. Belki bir başkasına da yalnız olmadığını hatırlatırsın.</p></header>
+<header>
+<div class="logo">✦ İçimde Kaldı</div>
+<h1>Bazen yazmak,<br>biraz hafifletir.</h1>
+<p>İçinde tuttuğun bir düşünceyi, isimsizce bırak. Belki bir başkasına da yalnız olmadığını hatırlatırsın.</p>
+</header>
+
 <main>
-<section class="card"><label for="message">İçinden ne geçiyor?</label><textarea id="message" maxlength="500" placeholder="Buraya içinden geçenleri yazabilirsin…"></textarea><div class="row"><span id="count">0 / 500</span><button id="publish" disabled>Anonim paylaş</button></div><div class="notice">Bu ilk demo sürümüdür: yazdıkların yalnızca bu tarayıcıda saklanır. Gerçek adını, adresini, telefonunu veya seni tanımlayabilecek bilgileri paylaşma.</div></section>
-<div class="feed-title"><h2>Birilerinin içinden geçenler</h2><span id="postCount" class="post-meta">0 paylaşım</span></div>
-<section id="feed"></section><div class="footer">Nazik ol. Yargılamadan oku, destekle. · Demo sürümü</div>
-</main><div class="toast" id="toast" role="status"></div>
+<section class="card">
+<label for="message">İçinden ne geçiyor?</label>
+<textarea id="message" maxlength="500" placeholder="Buraya içinden geçenleri yazabilirsin…"></textarea>
+<div class="row">
+<span id="count">0 / 500</span>
+<button id="publish" disabled>Anonim paylaş</button>
+</div>
+<div class="notice">
+Paylaşımların herkese açık olarak yayınlanır. Gerçek adını, adresini, telefonunu veya seni tanımlayabilecek özel bilgileri yazma.
+</div>
+</section>
+
+<div class="feed-title">
+<h2>Birilerinin içinden geçenler</h2>
+<span id="postCount" class="post-meta">Yükleniyor...</span>
+</div>
+<section id="feed">
+<div class="card empty">Paylaşımlar yükleniyor...</div>
+</section>
+<div class="footer">Nazik ol. Yargılamadan oku, destekle. · İçimde Kaldı</div>
+</main>
+
+<div class="toast" id="toast" role="status"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
-const textArea=document.querySelector('#message'), publish=document.querySelector('#publish'), count=document.querySelector('#count'), feed=document.querySelector('#feed'), postCount=document.querySelector('#postCount'), toast=document.querySelector('#toast');
-const reactions=['Seni anlıyorum','Yalnız değilsin','Umarım iyi olursun'];
-let posts=[];try{posts=JSON.parse(localStorage.getItem('icimde-kaldi-posts')||'[]')}catch{posts=[]}
-function save(){localStorage.setItem('icimde-kaldi-posts',JSON.stringify(posts))}
-function showToast(message){toast.textContent=message;toast.style.display='block';setTimeout(()=>toast.style.display='none',2400)}
-textArea.addEventListener('input',()=>{count.textContent=`${textArea.value.length} / 500`;publish.disabled=!textArea.value.trim()});
-publish.addEventListener('click',()=>{const message=textArea.value.trim();if(!message)return;if(message.length>500)return;posts.unshift({id:Date.now(),message,reactions:{}});save();textArea.value='';count.textContent='0 / 500';publish.disabled=true;render();showToast('Paylaşımın bu cihazda kaydedildi.')});
-function render(){feed.innerHTML='';postCount.textContent=`${posts.length} paylaşım`;if(!posts.length){feed.innerHTML='<div class="card empty">Henüz paylaşım yok. İlk düşünceyi sen bırakabilirsin. ✨</div>';return}
-posts.forEach(post=>{const card=document.createElement('article');card.className='card';const meta=document.createElement('div');meta.className='post-meta';meta.textContent='Anonim · az önce';const body=document.createElement('p');body.className='post';body.textContent=post.message;const actions=document.createElement('div');actions.className='reactions';reactions.forEach(label=>{const button=document.createElement('button');button.className='reaction';button.textContent=`${label} · ${post.reactions[label]||0}`;button.addEventListener('click',()=>{post.reactions[label]=(post.reactions[label]||0)+1;save();render()});actions.append(button)});card.append(meta,body,actions);feed.append(card)})}
-render();
+const SUPABASE_URL = 'https://vbsillukmukljwrecgud.supabase.co/rest/v1/';
+const SUPABASE_PUBLISHABLE_KEY = 'sb_publishable_0vFwO5u99Oycr40RgVetGQ_OnFYSVEC';
+
+const client = supabase.createClient(
+  SUPABASE_URL,
+  SUPABASE_PUBLISHABLE_KEY
+);
+
+const textArea = document.querySelector('#message');
+const publish = document.querySelector('#publish');
+const count = document.querySelector('#count');
+const feed = document.querySelector('#feed');
+const postCount = document.querySelector('#postCount');
+const toast = document.querySelector('#toast');
+
+function showToast(message) {
+  toast.textContent = message;
+  toast.style.display = 'block';
+  setTimeout(() => toast.style.display = 'none', 2600);
+}
+
+textArea.addEventListener('input', () => {
+  count.textContent = `${textArea.value.length} / 500`;
+  publish.disabled = !textArea.value.trim();
+});
+
+async function loadPosts() {
+  feed.innerHTML = '<div class="card empty">Paylaşımlar yükleniyor...</div>';
+
+  const { data, error } = await client
+    .from('posts')
+    .select('id, content, created_at, support_count')
+    .order('created_at', { ascending: false });
+
+  if (error) {
+    feed.innerHTML = '<div class="card empty">Paylaşımlar yüklenemedi. Lütfen tekrar dene.</div>';
+    postCount.textContent = 'Bağlantı hatası';
+    console.error(error);
+    return;
+  }
+
+  render(data || []);
+}
+
+function render(posts) {
+  feed.innerHTML = '';
+  postCount.textContent = `${posts.length} paylaşım`;
+
+  if (!posts.length) {
+    feed.innerHTML = '<div class="card empty">Henüz paylaşım yok. İlk düşünceyi sen bırakabilirsin. ✨</div>';
+    return;
+  }
+
+  posts.forEach(post => {
+    const card = document.createElement('article');
+    card.className = 'card';
+
+    const meta = document.createElement('div');
+    meta.className = 'post-meta';
+
+    const date = new Date(post.created_at);
+    meta.textContent = 'Anonim · ' + date.toLocaleString('tr-TR');
+
+    const body = document.createElement('p');
+    body.className = 'post';
+    body.textContent = post.content;
+
+    const actions = document.createElement('div');
+    actions.className = 'reactions';
+
+    const support = document.createElement('button');
+    support.className = 'reaction';
+    support.textContent = `Yalnız değilsin · ${post.support_count || 0}`;
+
+    support.addEventListener('click', async () => {
+      support.disabled = true;
+
+      const { error } = await client.rpc('add_support', {
+        post_id: post.id
+      });
+
+      if (error) {
+        showToast('Destek gönderilemedi. Tekrar deneyebilirsin.');
+        console.error(error);
+        support.disabled = false;
+        return;
+      }
+
+      showToast('Desteğin iletildi ❤️');
+      await loadPosts();
+    });
+
+    actions.append(support);
+    card.append(meta, body, actions);
+    feed.append(card);
+  });
+}
+
+publish.addEventListener('click', async () => {
+  const message = textArea.value.trim();
+
+  if (!message || message.length > 500) return;
+
+  publish.disabled = true;
+  publish.textContent = 'Paylaşılıyor...';
+
+  const { error } = await client
+    .from('posts')
+    .insert({ content: message });
+
+  if (error) {
+    showToast('Paylaşım yapılamadı. Tekrar deneyebilirsin.');
+    console.error(error);
+    publish.textContent = 'Anonim paylaş';
+    publish.disabled = false;
+    return;
+  }
+
+  textArea.value = '';
+  count.textContent = '0 / 500';
+  publish.textContent = 'Anonim paylaş';
+
+  showToast('Paylaşımın yayınlandı! ❤️');
+  await loadPosts();
+  publish.disabled = true;
+});
+
+loadPosts();
 </script>
 </body>
 </html>
