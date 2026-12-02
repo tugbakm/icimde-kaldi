@@ -1,125 +1,33 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="tr">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>İçimde Kaldı</title>
-  <style>
-    :root { --ink:#29243a; --muted:#777287; --paper:#fffdfb; --lav:#eee9f7; --accent:#7862a8; --line:#e9e4ee; }
-    * { box-sizing:border-box; }
-    body { margin:0; min-height:100vh; background:linear-gradient(135deg,#f7f3fb,#fff8f1); color:var(--ink); font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif; }
-    main { width:min(720px, calc(100% - 32px)); margin:56px auto; }
-    header { text-align:center; margin-bottom:30px; }
-    .mark { display:inline-grid; place-items:center; width:48px; height:48px; border-radius:16px; background:var(--lav); color:var(--accent); font-size:25px; margin-bottom:12px; }
-    h1 { font-family:Georgia,serif; font-size:clamp(34px,7vw,48px); margin:0 0 12px; letter-spacing:-1.5px; }
-    .lead { font-family:Georgia,serif; font-size:23px; line-height:1.4; margin:0 0 12px; }
-    .intro { color:var(--muted); line-height:1.7; max-width:520px; margin:0 auto; }
-    .panel { background:rgba(255,255,255,.88); border:1px solid var(--line); border-radius:22px; padding:24px; box-shadow:0 14px 40px rgba(48,35,75,.06); }
-    label { display:block; font-weight:650; margin-bottom:12px; }
-    textarea { width:100%; min-height:145px; resize:vertical; border:1px solid var(--line); border-radius:14px; padding:16px; font:inherit; line-height:1.6; outline:none; background:#fff; color:var(--ink); }
-    textarea:focus { border-color:var(--accent); box-shadow:0 0 0 3px rgba(120,98,168,.12); }
-    .meta { display:flex; justify-content:space-between; align-items:center; color:var(--muted); font-size:13px; margin:9px 2px 16px; }
-    button { border:0; border-radius:12px; background:var(--accent); color:white; padding:13px 20px; font:inherit; font-weight:650; cursor:pointer; }
-    button:hover { filter:brightness(.96); }
-    button:disabled { opacity:.45; cursor:not-allowed; }
-    .notice { color:var(--muted); font-size:13px; line-height:1.6; margin:16px 2px 0; }
-    .feed-head { display:flex; justify-content:space-between; align-items:center; margin:34px 4px 14px; }
-    h2 { font-family:Georgia,serif; font-size:24px; margin:0; }
-    #count { color:var(--muted); font-size:13px; }
-    .post { background:rgba(255,255,255,.82); border:1px solid var(--line); border-radius:18px; padding:19px; margin-bottom:12px; }
-    .post p { white-space:pre-wrap; overflow-wrap:anywhere; line-height:1.65; margin:0 0 16px; }
-    .reaction { background:var(--lav); color:#5d4c83; padding:9px 12px; font-size:13px; }
-    .empty { text-align:center; color:var(--muted); padding:28px 12px; border:1px dashed #dcd4e7; border-radius:16px; }
-    footer { text-align:center; color:var(--muted); font-size:12px; margin:28px 0; }
-    @media(max-width:520px){ main{margin:34px auto}.panel{padding:18px}.feed-head{align-items:flex-end} }
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>İçimde Kaldı — Anonim paylaşım</title>
+<style>
+:root{--bg:#f6f3ff;--ink:#29243a;--muted:#716b83;--card:#fff;--purple:#7558c8;--soft:#eee8ff;--line:#e8e1f4}
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(145deg,#f7f4ff,#fff8f2);color:var(--ink);font:16px/1.5 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+header{padding:34px 18px 22px;text-align:center}header .logo{font-size:14px;letter-spacing:.12em;text-transform:uppercase;color:var(--purple);font-weight:800}h1{font-size:clamp(30px,6vw,48px);line-height:1.08;margin:12px 0}header p{max-width:520px;margin:12px auto;color:var(--muted)}main{width:min(720px,calc(100% - 28px));margin:0 auto 50px}.card{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:20px;margin:16px 0;box-shadow:0 8px 28px #49336b0a}label{display:block;font-weight:700;margin-bottom:10px}textarea{width:100%;min-height:120px;resize:vertical;border:1px solid #ddd4ef;border-radius:14px;padding:14px;font:inherit;outline:none}textarea:focus{border-color:var(--purple);box-shadow:0 0 0 3px #7558c81c}.row{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:12px;color:var(--muted);font-size:13px}button{border:0;border-radius:999px;padding:11px 18px;background:var(--purple);color:white;font:inherit;font-weight:700;cursor:pointer}button:disabled{opacity:.45;cursor:not-allowed}.notice{font-size:13px;color:var(--muted);background:var(--soft);border-radius:12px;padding:12px;margin-top:12px}.feed-title{display:flex;justify-content:space-between;align-items:center;margin:24px 4px 8px}.feed-title h2{font-size:20px;margin:0}.post{white-space:pre-wrap;overflow-wrap:anywhere;font-size:17px;margin:0 0 14px}.post-meta{font-size:12px;color:var(--muted);margin-bottom:10px}.reactions{display:flex;gap:8px;flex-wrap:wrap}.reaction{background:#f4f0fb;color:#5b477e;padding:8px 12px;font-size:13px}.reaction.active{background:#e3d9ff;outline:1px solid #b6a0ed}.empty{text-align:center;color:var(--muted);padding:24px}.footer{text-align:center;color:var(--muted);font-size:12px;padding:12px}.toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:#29243a;color:#fff;padding:12px 18px;border-radius:14px;display:none;max-width:90%;text-align:center}
+</style>
 </head>
 <body>
-  <main>
-    <header>
-      <div class="mark">✦</div>
-      <h1>İçimde Kaldı</h1>
-      <p class="lead">Bazen yazmak,<br>biraz hafifletir.</p>
-      <p class="intro">İçinde tuttuğun bir düşünceyi, isimsizce bırak. Belki bir başkasına da yalnız olmadığını hatırlatırsın.</p>
-    </header>
-
-    <section class="panel" aria-label="Anonim paylaşım formu">
-      <label for="thought">İçinden ne geçiyor?</label>
-      <textarea id="thought" maxlength="500" placeholder="Buraya içinden geçenleri yaz..."></textarea>
-      <div class="meta"><span id="counter">0 / 500</span><span>İsimsiz paylaş</span></div>
-      <button id="publish" type="button" disabled>Anonim paylaş</button>
-      <p class="notice">Bu demo sürümünde yazdıkların yalnızca bu tarayıcıda saklanır. Gerçek adını, adresini, telefonunu veya seni tanımlayabilecek bilgileri paylaşma.</p>
-    </section>
-
-    <div class="feed-head">
-      <h2>Birilerinin içinden geçenler</h2>
-      <span id="count">0 paylaşım</span>
-    </div>
-    <section id="feed" aria-live="polite">
-      <div class="empty">Henüz paylaşım yok. İlk sözü sen bırakabilirsin.</div>
-    </section>
-    <footer>Nazik ol. Yargılamadan oku, destekle. · Demo sürümü</footer>
-  </main>
-
-  <script>
-    const input = document.getElementById('thought');
-    const counter = document.getElementById('counter');
-    const publish = document.getElementById('publish');
-    const feed = document.getElementById('feed');
-    const count = document.getElementById('count');
-    const KEY = 'icimde-kaldi-posts-v1';
-
-    function getPosts() {
-      try { return JSON.parse(localStorage.getItem(KEY) || '[]'); }
-      catch { return []; }
-    }
-    function render() {
-      const posts = getPosts();
-      count.textContent = `${posts.length} paylaşım`;
-      feed.replaceChildren();
-      if (!posts.length) {
-        const empty = document.createElement('div');
-        empty.className = 'empty';
-        empty.textContent = 'Henüz paylaşım yok. İlk sözü sen bırakabilirsin.';
-        feed.append(empty);
-        return;
-      }
-      posts.slice().reverse().forEach((post, index) => {
-        const card = document.createElement('article');
-        card.className = 'post';
-        const text = document.createElement('p');
-        text.textContent = post.text;
-        const reaction = document.createElement('button');
-        reaction.className = 'reaction';
-        reaction.type = 'button';
-        reaction.textContent = `♡ Yalnız değilsin · ${post.likes || 0}`;
-        reaction.addEventListener('click', () => {
-          const latest = getPosts();
-          const realIndex = latest.length - 1 - index;
-          latest[realIndex].likes = (latest[realIndex].likes || 0) + 1;
-          localStorage.setItem(KEY, JSON.stringify(latest));
-          render();
-        });
-        card.append(text, reaction);
-        feed.append(card);
-      });
-    }
-    input.addEventListener('input', () => {
-      counter.textContent = `${input.value.length} / 500`;
-      publish.disabled = !input.value.trim();
-    });
-    publish.addEventListener('click', () => {
-      const text = input.value.trim();
-      if (!text) return;
-      const posts = getPosts();
-      posts.push({ text, likes: 0 });
-      localStorage.setItem(KEY, JSON.stringify(posts));
-      input.value = '';
-      counter.textContent = '0 / 500';
-      publish.disabled = true;
-      render();
-    });
-    render();
-  </script>
+<header><div class="logo">✦ İçimde Kaldı</div><h1>Bazen yazmak,<br>biraz hafifletir.</h1><p>İçinde tuttuğun bir düşünceyi, isimsizce bırak. Belki bir başkasına da yalnız olmadığını hatırlatırsın.</p></header>
+<main>
+<section class="card"><label for="message">İçinden ne geçiyor?</label><textarea id="message" maxlength="500" placeholder="Buraya içinden geçenleri yazabilirsin…"></textarea><div class="row"><span id="count">0 / 500</span><button id="publish" disabled>Anonim paylaş</button></div><div class="notice">Bu ilk demo sürümüdür: yazdıkların yalnızca bu tarayıcıda saklanır. Gerçek adını, adresini, telefonunu veya seni tanımlayabilecek bilgileri paylaşma.</div></section>
+<div class="feed-title"><h2>Birilerinin içinden geçenler</h2><span id="postCount" class="post-meta">0 paylaşım</span></div>
+<section id="feed"></section><div class="footer">Nazik ol. Yargılamadan oku, destekle. · Demo sürümü</div>
+</main><div class="toast" id="toast" role="status"></div>
+<script>
+const textArea=document.querySelector('#message'), publish=document.querySelector('#publish'), count=document.querySelector('#count'), feed=document.querySelector('#feed'), postCount=document.querySelector('#postCount'), toast=document.querySelector('#toast');
+const reactions=['Seni anlıyorum','Yalnız değilsin','Umarım iyi olursun'];
+let posts=[];try{posts=JSON.parse(localStorage.getItem('icimde-kaldi-posts')||'[]')}catch{posts=[]}
+function save(){localStorage.setItem('icimde-kaldi-posts',JSON.stringify(posts))}
+function showToast(message){toast.textContent=message;toast.style.display='block';setTimeout(()=>toast.style.display='none',2400)}
+textArea.addEventListener('input',()=>{count.textContent=`${textArea.value.length} / 500`;publish.disabled=!textArea.value.trim()});
+publish.addEventListener('click',()=>{const message=textArea.value.trim();if(!message)return;if(message.length>500)return;posts.unshift({id:Date.now(),message,reactions:{}});save();textArea.value='';count.textContent='0 / 500';publish.disabled=true;render();showToast('Paylaşımın bu cihazda kaydedildi.')});
+function render(){feed.innerHTML='';postCount.textContent=`${posts.length} paylaşım`;if(!posts.length){feed.innerHTML='<div class="card empty">Henüz paylaşım yok. İlk düşünceyi sen bırakabilirsin. ✨</div>';return}
+posts.forEach(post=>{const card=document.createElement('article');card.className='card';const meta=document.createElement('div');meta.className='post-meta';meta.textContent='Anonim · az önce';const body=document.createElement('p');body.className='post';body.textContent=post.message;const actions=document.createElement('div');actions.className='reactions';reactions.forEach(label=>{const button=document.createElement('button');button.className='reaction';button.textContent=`${label} · ${post.reactions[label]||0}`;button.addEventListener('click',()=>{post.reactions[label]=(post.reactions[label]||0)+1;save();render()});actions.append(button)});card.append(meta,body,actions);feed.append(card)})}
+render();
+</script>
 </body>
 </html>
