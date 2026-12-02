@@ -85,7 +85,7 @@ const toast = document.querySelector('#toast');
 function showToast(message) {
   toast.textContent = message;
   toast.style.display = 'block';
-  setTimeout(() => toast.style.display = 'none', 2600);
+  setTimeout(() => toast.style.display = 'none', 10000);
 }
 
 textArea.addEventListener('input', () => {
@@ -105,6 +105,7 @@ async function loadPosts() {
     feed.innerHTML = '<div class="card empty">Paylaşımlar yüklenemedi. Lütfen tekrar dene.</div>';
     postCount.textContent = 'Bağlantı hatası';
     console.error(error);
+    showToast('Hata: ' + error.message + ' | ' + (error.hint || '') + ' | Kod: ' + (error.code || 'yok'));
     return;
   }
 
@@ -151,6 +152,7 @@ function render(posts) {
       if (error) {
         showToast('Destek gönderilemedi. Tekrar deneyebilirsin.');
         console.error(error);
+        showToast('Hata: ' + error.message + ' | ' + (error.hint || '') + ' | Kod: ' + (error.code || 'yok'));
         support.disabled = false;
         return;
       }
