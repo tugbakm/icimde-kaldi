@@ -4,389 +4,522 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Hemhal</title>
+<title>Hemhal — Birbirimize iyi gelelim</title>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
-:root {
-  --ink:#29243a;
-  --muted:#777287;
-  --accent:#7652b5;
-  --line:#e9e4ee;
-  --mood:#fff0cf;
+:root{
+ --bg:#fff0e8;--surface:#fff;--text:#493943;--muted:#927e88;
+ --primary:#d95f78;--border:#f0d5d5;--accent:#f5a66e;
+ --shadow:0 8px 28px #80505a18;
 }
-* {box-sizing:border-box}
-body {
-  margin:0;
-  min-height:100vh;
-  background:linear-gradient(135deg,var(--mood),#fff7ed);
-  color:var(--ink);
-  font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
-  transition:background .5s;
+body[data-mood="happy"]{--bg:#ffedcf;--primary:#e98735;--accent:#f4b94e}
+body[data-mood="calm"]{--bg:#e1f4e9;--primary:#398e70;--accent:#8bc5a6}
+body[data-mood="sad"]{--bg:#e4eaff;--primary:#657cc5;--accent:#a2b3e9}
+body[data-mood="anxious"]{--bg:#ffe4e9;--primary:#d34e70;--accent:#ed91a6}
+body[data-mood="tired"]{--bg:#eee4fa;--primary:#8866ad;--accent:#bda0dc}
+body.dark{
+ --bg:#211f2a;--surface:#302d3a;--text:#f5edf3;
+ --muted:#b7aab9;--border:#494252;--shadow:0 8px 28px #0003;
 }
-main {width:min(720px,calc(100% - 32px));margin:42px auto}
-header {text-align:center;margin-bottom:28px}
-.mark {
-  display:inline-grid;place-items:center;width:48px;height:48px;
-  border-radius:16px;background:#eee4ff;color:#7652b5;
-  font-size:25px;margin-bottom:12px
+*{box-sizing:border-box}
+body{
+ margin:0;background:var(--bg);color:var(--text);
+ font-family:system-ui,-apple-system,sans-serif;
+ transition:background .35s,color .25s;
 }
-h1 {
-  font-family:Georgia,serif;font-size:clamp(38px,7vw,52px);
-  margin:0 0 12px;letter-spacing:-1.5px
+button,input,textarea,select{font:inherit}
+button{cursor:pointer}
+.container{max-width:760px;margin:auto;padding:22px 18px 60px}
+header{display:flex;align-items:center;justify-content:space-between}
+.logo{font-size:30px;font-weight:850;letter-spacing:-1px;color:var(--primary)}
+.logo span{color:var(--text)}
+.small-btn{
+ border:1px solid var(--border);background:var(--surface);
+ color:var(--text);border-radius:30px;padding:9px 13px;
 }
-.lead {font-family:Georgia,serif;font-size:23px;line-height:1.4;margin:0 0 12px}
-.intro {color:var(--muted);line-height:1.7;max-width:520px;margin:auto}
-.panel {
-  background:rgba(255,255,255,.94);border:1px solid var(--line);
-  border-radius:22px;padding:24px;margin-bottom:20px;
-  box-shadow:0 14px 40px rgba(48,35,75,.07)
+.hero{text-align:center;padding:42px 10px 30px}
+.hero h1{font-size:35px;margin:0 0 10px;letter-spacing:-1px}
+.hero p{color:var(--muted);margin:0}
+.card{
+ background:var(--surface);border:1px solid var(--border);
+ border-radius:22px;padding:22px;margin:18px 0;box-shadow:var(--shadow);
 }
-h2 {font-family:Georgia,serif;font-size:23px;margin:0}
-.section-note {color:var(--muted);font-size:13px;line-height:1.6;margin:8px 0 18px}
-.moods {display:flex;justify-content:center;gap:12px;flex-wrap:wrap}
-.mood {
-  border:1px solid var(--line);background:white;border-radius:16px;
-  width:76px;height:76px;padding:8px;color:var(--ink);
-  display:flex;flex-direction:column;align-items:center;justify-content:center;
-  gap:4px;font-size:12px;transition:.2s
+.section-title{font-size:19px;font-weight:750;margin:0 0 7px}
+.muted{color:var(--muted);font-size:13px}
+textarea{
+ width:100%;min-height:125px;resize:vertical;margin-top:15px;
+ border:1px solid var(--border);border-radius:15px;padding:15px;
+ background:var(--bg);color:var(--text);outline-color:var(--primary);
 }
-.mood span {font-size:27px}
-.mood.selected {border:2px solid #7652b5;background:#eee4ff;transform:translateY(-3px)}
-.mood-result {text-align:center;color:var(--muted);font-size:13px;margin-top:16px}
-label {display:block;font-weight:650;margin-bottom:12px}
-textarea,input {
-  width:100%;border:1px solid var(--line);border-radius:14px;
-  padding:14px;font:inherit;line-height:1.6;outline:none;
-  background:white;color:var(--ink)
+textarea::placeholder,input::placeholder{color:var(--muted)}
+.form-bottom{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:12px}
+.counter{font-size:13px;color:var(--muted)}
+.primary{
+ background:var(--primary);color:white;border:0;
+ border-radius:30px;padding:12px 22px;font-weight:700;
 }
-textarea {min-height:120px;resize:vertical}
-textarea:focus,input:focus {border-color:var(--accent);box-shadow:0 0 0 3px rgba(120,82,181,.12)}
-.meta {display:flex;justify-content:space-between;color:var(--muted);font-size:13px;margin:9px 2px 16px}
-button {cursor:pointer;font:inherit}
-.primary {
-  border:0;border-radius:12px;background:var(--accent);
-  color:white;padding:13px 20px;font-weight:650
+button:disabled{opacity:.55;cursor:not-allowed}
+.status{font-size:13px;color:var(--muted);margin-top:10px;min-height:18px}
+.notice{font-size:12px;color:var(--muted);line-height:1.6;margin-top:14px}
+.moods{display:flex;justify-content:space-between;gap:8px;margin-top:17px}
+.mood{
+ flex:1;border:1px solid var(--border);border-radius:15px;
+ background:var(--bg);padding:12px 3px;color:var(--text);
 }
-.primary:disabled {opacity:.45;cursor:not-allowed}
-.notice {color:var(--muted);font-size:12px;line-height:1.6;margin:15px 2px 0}
-.feed-head {display:flex;justify-content:space-between;align-items:center;margin:32px 4px 14px;gap:10px}
-#count {color:var(--muted);font-size:13px;white-space:nowrap}
-.post {
-  background:rgba(255,255,255,.95);border:1px solid var(--line);
-  border-radius:18px;padding:19px;margin-bottom:13px
+.mood span{display:block;font-size:25px}
+.mood small{font-size:11px}
+.mood.selected{outline:2px solid var(--primary);background:var(--surface)}
+.mood-result{margin-top:16px;font-size:13px;color:var(--muted)}
+.post{padding:20px}
+.post-content{white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.65;margin:13px 0}
+.post-date{font-size:12px;color:var(--muted)}
+.reactions{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
+.react,.report-btn{
+ border:1px solid var(--border);border-radius:20px;
+ background:var(--bg);color:var(--text);padding:7px 11px;font-size:13px;
 }
-.post p {white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.65;margin:0 0 15px}
-.post-date {color:var(--muted);font-size:11px;margin-bottom:12px}
-.reactions {display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
-.reaction {
-  background:#eee4ff;color:#5d438c;border:1px solid transparent;
-  padding:9px 12px;border-radius:20px;font-size:13px
+.report-btn{font-size:12px;color:var(--muted)}
+.comment-area{border-top:1px solid var(--border);padding-top:14px;margin-top:14px}
+.comment-list{margin:8px 0}
+.comment{
+ background:var(--bg);padding:10px 12px;border-radius:12px;
+ margin:7px 0;font-size:13px;white-space:pre-wrap;overflow-wrap:anywhere;
 }
-.reaction:hover {border-color:#7652b5;background:#e2d3ff}
-.comment-area {border-top:1px solid var(--line);padding-top:14px;margin-top:14px}
-.comment {font-size:13px;line-height:1.5;padding:9px 11px;background:#faf8fc;border-radius:10px;margin:6px 0;overflow-wrap:anywhere}
-.comment-form {display:flex;gap:8px;margin-top:10px}
-.comment-form input {min-width:0;padding:10px;font-size:13px}
-.comment-form button {flex-shrink:0;border:0;background:#eee4ff;color:#5d438c;border-radius:10px;padding:0 13px;font-size:13px}
-.empty {text-align:center;color:var(--muted);padding:28px 12px;border:1px dashed #dcd4e7;border-radius:16px}
-footer {text-align:center;color:var(--muted);font-size:12px;margin:28px 0}
-@media(max-width:520px) {
-  main {margin:30px auto}
-  .panel {padding:18px}
-  .moods {gap:7px}
-  .mood {width:65px;height:70px}
-  .feed-head {align-items:flex-end}
+.comment-form{display:flex;gap:8px;margin-top:10px}
+.comment-form input{
+ min-width:0;flex:1;border:1px solid var(--border);
+ border-radius:22px;padding:10px 13px;background:var(--bg);color:var(--text);
+}
+.comment-form button{
+ border:0;border-radius:22px;padding:9px 15px;
+ background:var(--primary);color:white;
+}
+.post-tools{display:flex;justify-content:flex-end;margin-top:8px}
+.empty{text-align:center;padding:30px;color:var(--muted)}
+footer{text-align:center;color:var(--muted);font-size:12px;padding:28px 0}
+@media(max-width:480px){
+ .hero h1{font-size:29px}.card{padding:17px}
+ .moods{gap:5px}.mood small{font-size:10px}
+ .form-bottom{align-items:flex-end}
 }
 </style>
 </head>
 <body>
-<main>
+<div class="container">
 <header>
-  <div class="mark">✦</div>
-  <h1>Hemhal</h1>
-  <p class="lead">Bazen yazmak,<br>biraz hafifletir.</p>
-  <p class="intro">İçinde tuttuğun bir düşünceyi, isimsizce bırak. Belki bir başkasına da yalnız olmadığını hatırlatırsın.</p>
+ <div class="logo">hemhal<span>.</span></div>
+ <button class="small-btn" id="themeToggle" type="button">🌙 Koyu tema</button>
 </header>
 
-<section class="panel">
-  <h2>Bugün nasıl hissediyorsun?</h2>
-  <p class="section-note">Bir emoji seç. Bugünün Hemhal rengini birlikte belirleyelim.</p>
-  <div class="moods" id="moods">
-    <button class="mood" data-mood="mutlu"><span>😊</span>Mutlu</button>
-    <button class="mood" data-mood="huzurlu"><span>😌</span>Huzurlu</button>
-    <button class="mood" data-mood="uzgun"><span>😔</span>Üzgün</button>
-    <button class="mood" data-mood="kaygili"><span>😟</span>Kaygılı</button>
-    <button class="mood" data-mood="yorgun"><span>😴</span>Yorgun</button>
-  </div>
-  <div class="mood-result" id="moodResult">Bugünün rengini sen de belirleyebilirsin.</div>
+<section class="hero">
+ <h1>Birbirimize iyi gelelim.</h1>
+ <p>Bazen yazmak, bazen anlaşılmak yeter.</p>
 </section>
 
-<section class="panel">
-  <label for="thought">İçinden ne geçiyor?</label>
-  <textarea id="thought" maxlength="500" placeholder="Buraya içinden geçenleri yaz..."></textarea>
-  <div class="meta"><span id="counter">0 / 500</span><span>İsimsiz paylaş</span></div>
-  <button class="primary" id="publish" disabled>Anonim paylaş</button>
-  <p class="notice">Lütfen gerçek adını, adresini, telefonunu veya seni tanımlayabilecek bilgileri paylaşma.</p>
+<section class="card">
+ <h2 class="section-title">💭 İçinden geçenleri paylaş</h2>
+ <p class="muted">İsmini vermeden, içinden geldiği gibi yaz.</p>
+ <textarea id="postInput" maxlength="1000" placeholder="Bugün içinden neler geçiyor?"></textarea>
+ <div class="form-bottom">
+  <span class="counter" id="counter">0 / 1000</span>
+  <button class="primary" id="shareBtn" type="button">Anonim paylaş</button>
+ </div>
+ <div class="status" id="postStatus"></div>
+ <p class="notice">Gerçek adını, adresini, telefon numaranı veya seni tanımlayabilecek özel bilgileri paylaşma. Nazik ve saygılı olalım.</p>
 </section>
 
-<div class="feed-head">
-  <h2>Birilerinin içinden geçenler</h2>
-  <span id="count">0 paylaşım</span>
+<section class="card">
+ <h2 class="section-title">🌈 Bugün nasıl hissediyorsun?</h2>
+ <p class="muted">Bugünün rengini birlikte belirleyelim.</p>
+ <div class="moods" id="moodButtons">
+  <button class="mood" data-mood="happy" type="button"><span>😊</span><small>Mutlu</small></button>
+  <button class="mood" data-mood="calm" type="button"><span>😌</span><small>Sakin</small></button>
+  <button class="mood" data-mood="sad" type="button"><span>😔</span><small>Üzgün</small></button>
+  <button class="mood" data-mood="anxious" type="button"><span>🥺</span><small>Kaygılı</small></button>
+  <button class="mood" data-mood="tired" type="button"><span>😴</span><small>Yorgun</small></button>
+ </div>
+ <div class="mood-result" id="moodResult">Bugünün rengini henüz birlikte seçmedik.</div>
+</section>
+
+<section>
+ <h2 class="section-title" style="margin:30px 4px 5px">💌 Birilerinin içinden geçenler</h2>
+ <p class="muted" style="margin:0 4px 15px">Belki bir cümle sana da iyi gelir.</p>
+ <div id="posts"><div class="empty">Paylaşımlar yükleniyor...</div></div>
+</section>
+
+<footer>Hemhal · Nazik ol. Yargılamadan oku, destekle. 💜</footer>
 </div>
-<section id="feed" aria-live="polite"></section>
-<footer>Nazik ol. Yargılamadan oku, destekle. · Hemhal</footer>
-</main>
 
 <script>
-const input = document.getElementById('thought');
-const counter = document.getElementById('counter');
-const publish = document.getElementById('publish');
-const feed = document.getElementById('feed');
-const count = document.getElementById('count');
-const moodResult = document.getElementById('moodResult');
+/* BURAYA KENDİ SUPABASE BİLGİLERİNİ YERLEŞTİR */
+const SUPABASE_URL = "https://vbsillukmukljwrecgud.supabase.co/rest/v1/";
+const SUPABASE_KEY = "sb_publishable_0vFwO5u99Oycr40RgVetGQ_OnFYSVEC";
 
-const POST_KEY = 'hemhal-posts-v1';
-const OLD_POST_KEY = 'icimde-kaldi-posts-v1';
-const MOOD_KEY = 'hemhal-moods-v1';
-const TODAY = new Date().toLocaleDateString('en-CA');
+const db = window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
 
-const moodInfo = {
-  mutlu:{color:'#ffe28a',label:'Mutlu',emoji:'😊'},
-  huzurlu:{color:'#a8e6b5',label:'Huzurlu',emoji:'😌'},
-  uzgun:{color:'#a9d6ff',label:'Üzgün',emoji:'😔'},
-  kaygili:{color:'#d9b8ff',label:'Kaygılı',emoji:'😟'},
-  yorgun:{color:'#c7b9ed',label:'Yorgun',emoji:'😴'}
+const moods={
+ happy:"😊",calm:"😌",sad:"😔",anxious:"🥺",tired:"😴"
 };
+const moodNames={
+ happy:"Mutlu",calm:"Sakin",sad:"Üzgün",anxious:"Kaygılı",tired:"Yorgun"
+};
+const reactions={
+ understand:"💗 Anlıyorum",
+ not_alone:"🫂 Yalnız değilsin",
+ with_you:"🤍 Yanındayım"
+};
+const reportReasons={
+ spam:"Spam veya reklam",
+ inappropriate:"Uygunsuz içerik",
+ personal_info:"Kişisel bilgi",
+ other:"Diğer"
+};
+const $=id=>document.getElementById(id);
+const today=()=>{
+ const d=new Date();
+ return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`;
+};
+const escapeHTML=value=>String(value??"").replace(/[&<>"']/g,c=>({
+ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#039;"
+}[c]));
 
-function read(key,fallback) {
-  try {
-    const value = JSON.parse(localStorage.getItem(key));
-    return value === null ? fallback : value;
-  } catch {
-    return fallback;
-  }
+function visitorId(){
+ let id=localStorage.getItem("hemhal-visitor-id");
+ if(!id){
+  id=crypto.randomUUID?crypto.randomUUID():
+   "v-"+Math.random().toString(36).slice(2)+Date.now();
+  localStorage.setItem("hemhal-visitor-id",id);
+ }
+ return id;
+}
+function reactionKey(postId,type){
+ return `hemhal-reacted-${postId}-${type}`;
+}
+function formatDate(value){
+ if(!value)return "";
+ return new Date(value).toLocaleString("tr-TR",{dateStyle:"medium",timeStyle:"short"});
+}
+function waitRemaining(key,seconds){
+ const last=Number(localStorage.getItem(key)||0);
+ return Math.max(0,seconds-Math.floor((Date.now()-last)/1000));
+}
+function setWait(key){
+ localStorage.setItem(key,String(Date.now()));
+}
+function waitMessage(seconds){
+ return `Biraz yavaşlayalım. ${seconds} saniye sonra tekrar deneyebilirsin.`;
 }
 
-function getPosts() {
-  const current = read(POST_KEY,null);
-
-  if (Array.isArray(current) && current.length > 0) {
-    return current;
-  }
-
-  const old = read(OLD_POST_KEY,[]);
-
-  if (Array.isArray(old) && old.length > 0) {
-    const migrated = old.map((post,index) => ({
-      id:post.id || `old-${index}`,
-      text:post.text,
-      createdAt:post.createdAt || Date.now(),
-      reactions:{alone:post.likes || 0},
-      comments:[]
-    }));
-
-    localStorage.setItem(POST_KEY,JSON.stringify(migrated));
-    return migrated;
-  }
-
-  return Array.isArray(current) ? current : [];
-}
-
-function savePosts(posts) {
-  localStorage.setItem(POST_KEY,JSON.stringify(posts));
-}
-
-function getMoods() {
-  return read(MOOD_KEY,{});
-}
-
-function updateMoodColor() {
-  const moods = getMoods();
-  const todayMoods = moods[TODAY] || {};
-  const totals = {};
-
-  Object.values(todayMoods).forEach(mood => {
-    totals[mood] = (totals[mood] || 0) + 1;
-  });
-
-  let winner = null;
-  let highest = 0;
-
-  Object.entries(totals).forEach(([mood,total]) => {
-    if (total > highest) {
-      winner = mood;
-      highest = total;
-    }
-  });
-
-  if (winner && moodInfo[winner]) {
-    document.documentElement.style.setProperty('--mood',moodInfo[winner].color);
-    moodResult.textContent =
-      `Bugünün ortak ruh hâli: ${moodInfo[winner].emoji} ${moodInfo[winner].label} · ${highest} seçim`;
-  } else {
-    moodResult.textContent = 'Bugünün rengini sen de belirleyebilirsin.';
-  }
-}
-
-function selectMood(mood) {
-  const moods = getMoods();
-
-  if (!moods[TODAY]) moods[TODAY] = {};
-
-  moods[TODAY].localUser = mood;
-  localStorage.setItem(MOOD_KEY,JSON.stringify(moods));
-
-  document.querySelectorAll('.mood').forEach(button => {
-    button.classList.toggle('selected',button.dataset.mood === mood);
-  });
-
-  updateMoodColor();
-}
-
-document.querySelectorAll('.mood').forEach(button => {
-  button.addEventListener('click',() => selectMood(button.dataset.mood));
+$("postInput").addEventListener("input",()=>{
+ $("counter").textContent=`${$("postInput").value.length} / 1000`;
 });
 
-function render() {
-  const posts = getPosts().slice().sort((a,b) => b.createdAt-a.createdAt);
-  count.textContent = `${posts.length} paylaşım`;
-  feed.replaceChildren();
+$("themeToggle").addEventListener("click",()=>{
+ document.body.classList.toggle("dark");
+ const dark=document.body.classList.contains("dark");
+ localStorage.setItem("hemhal-dark",dark?"1":"0");
+ $("themeToggle").textContent=dark?"☀️ Açık tema":"🌙 Koyu tema";
+});
+if(localStorage.getItem("hemhal-dark")==="1"){
+ document.body.classList.add("dark");
+ $("themeToggle").textContent="☀️ Açık tema";
+}
 
-  if (!posts.length) {
-    const empty = document.createElement('div');
-    empty.className = 'empty';
-    empty.textContent = 'Henüz paylaşım yok. İlk sözü sen bırakabilirsin.';
-    feed.append(empty);
-    return;
+async function loadPosts(){
+ const area=$("posts");
+ const {data,error}=await db.from("posts")
+  .select("*").order("created_at",{ascending:false});
+
+ if(error){
+  area.innerHTML='<div class="empty">Paylaşımlar yüklenemedi. Bağlantıyı kontrol edelim.</div>';
+  console.error(error);
+  return;
+ }
+ if(!data||!data.length){
+  area.innerHTML='<div class="empty">Henüz paylaşım yok. İlk paylaşımı sen yapabilirsin. 💜</div>';
+  return;
+ }
+
+ const ids=data.map(p=>p.id);
+ const [commentsResult,reactionsResult]=await Promise.all([
+  db.from("comments").select("*").in("post_id",ids).order("created_at",{ascending:true}),
+  db.from("reactions").select("*").in("post_id",ids)
+ ]);
+
+ if(commentsResult.error)console.error("Yorumlar:",commentsResult.error);
+ if(reactionsResult.error)console.error("Tepkiler:",reactionsResult.error);
+
+ const comments=commentsResult.data||[];
+ const allReactions=reactionsResult.data||[];
+
+ area.innerHTML=data.map(post=>{
+  const pc=comments.filter(c=>String(c.post_id)===String(post.id));
+  const pr=allReactions.filter(r=>String(r.post_id)===String(post.id));
+  const counts={};
+  Object.keys(reactions).forEach(type=>{
+   counts[type]=pr.filter(r=>r.reaction_type===type).length;
+  });
+  const oldSupport=Number(post.support_count||0);
+
+  const reactionHTML=Object.entries(reactions).map(([type,label])=>{
+   const already=localStorage.getItem(reactionKey(post.id,type))==="1";
+   const count=counts[type]+(type==="not_alone"?oldSupport:0);
+   return `<button class="react" type="button" data-post="${post.id}" data-type="${type}" ${already?"disabled":""}>
+    ${label} · <span id="count-${post.id}-${type}">${count}</span>
+   </button>`;
+  }).join("");
+
+  const commentHTML=pc.map(c=>
+   `<div class="comment">${escapeHTML(c.content)}</div>`
+  ).join("");
+
+  return `<article class="card post" id="post-${post.id}">
+   <div class="post-date">${escapeHTML(formatDate(post.created_at))}</div>
+   <div class="post-content">${escapeHTML(post.content)}</div>
+   <div class="reactions">${reactionHTML}</div>
+   <div class="post-tools">
+    <button class="report-btn" type="button" data-report="${post.id}">⚑ Şikâyet et</button>
+   </div>
+   <div class="comment-area">
+    <strong style="font-size:13px" id="comment-title-${post.id}">💬 Yorumlar (${pc.length})</strong>
+    <div class="comment-list" id="comments-${post.id}">${commentHTML||'<p class="muted">Henüz yorum yok.</p>'}</div>
+    <form class="comment-form" data-post="${post.id}">
+     <input maxlength="1000" required placeholder="Güzel bir şey söyle..." aria-label="Yorum yaz">
+     <button type="submit">Gönder</button>
+    </form>
+    <div class="status" id="comment-status-${post.id}"></div>
+   </div>
+  </article>`;
+ }).join("");
+}
+
+$("shareBtn").addEventListener("click",async()=>{
+ const content=$("postInput").value.trim();
+ if(!content){
+  $("postStatus").textContent="Önce paylaşmak istediğin şeyi yaz.";
+  return;
+ }
+ if(content.length>1000){
+  $("postStatus").textContent="Paylaşımın en fazla 1000 karakter olabilir.";
+  return;
+ }
+ const remaining=waitRemaining("hemhal-last-post",30);
+ if(remaining>0){
+  $("postStatus").textContent=waitMessage(remaining);
+  return;
+ }
+
+ const btn=$("shareBtn");
+ btn.disabled=true;
+ $("postStatus").textContent="Paylaşımın gönderiliyor...";
+ const {error}=await db.from("posts").insert({content});
+ btn.disabled=false;
+
+ if(error){
+  $("postStatus").textContent="Paylaşım gönderilemedi. Biraz sonra tekrar deneyelim.";
+  console.error(error);
+  return;
+ }
+ setWait("hemhal-last-post");
+ $("postInput").value="";
+ $("counter").textContent="0 / 1000";
+ $("postStatus").textContent="Paylaşımın Hemhal'e eklendi. 💜";
+ await loadPosts();
+});
+
+$("posts").addEventListener("click",async event=>{
+ const btn=event.target.closest("button[data-type]");
+ if(btn&&!btn.disabled){
+  const postId=btn.dataset.post;
+  const type=btn.dataset.type;
+  const key=reactionKey(postId,type);
+  if(localStorage.getItem(key)==="1")return;
+
+  const remaining=waitRemaining("hemhal-last-reaction",5);
+  if(remaining>0){
+   alert(waitMessage(remaining));
+   return;
   }
 
-  posts.forEach(post => {
-    const card = document.createElement('article');
-    card.className = 'post';
-
-    const date = document.createElement('div');
-    date.className = 'post-date';
-    date.textContent = new Date(post.createdAt).toLocaleString('tr-TR',{
-      day:'numeric',month:'long',hour:'2-digit',minute:'2-digit'
-    });
-
-    const text = document.createElement('p');
-    text.textContent = post.text;
-
-    const reactions = document.createElement('div');
-    reactions.className = 'reactions';
-
-    const types = [
-      {key:'understand',label:'♡ Anlıyorum'},
-      {key:'alone',label:'✦ Yalnız değilsin'},
-      {key:'support',label:'☀ Yanındayım'}
-    ];
-
-    types.forEach(type => {
-      const button = document.createElement('button');
-      button.className = 'reaction';
-      button.type = 'button';
-      button.textContent = `${type.label} · ${post.reactions?.[type.key] || 0}`;
-
-      button.addEventListener('click',() => {
-        const latest = getPosts();
-        const target = latest.find(item => item.id === post.id);
-        if (!target) return;
-
-        if (!target.reactions) target.reactions = {};
-        target.reactions[type.key] = (target.reactions[type.key] || 0) + 1;
-
-        savePosts(latest);
-        render();
-      });
-
-      reactions.append(button);
-    });
-
-    const commentArea = document.createElement('div');
-    commentArea.className = 'comment-area';
-
-    const commentList = document.createElement('div');
-
-    (post.comments || []).forEach(comment => {
-      const item = document.createElement('div');
-      item.className = 'comment';
-      item.textContent = comment;
-      commentList.append(item);
-    });
-
-    const form = document.createElement('form');
-    form.className = 'comment-form';
-
-    const commentInput = document.createElement('input');
-    commentInput.type = 'text';
-    commentInput.maxLength = 250;
-    commentInput.placeholder = 'Nazik bir yorum bırak...';
-    commentInput.setAttribute('aria-label','Yorum yaz');
-
-    const commentButton = document.createElement('button');
-    commentButton.type = 'submit';
-    commentButton.textContent = 'Yorum yap';
-
-    form.addEventListener('submit',event => {
-      event.preventDefault();
-      const value = commentInput.value.trim();
-      if (!value) return;
-
-      const latest = getPosts();
-      const target = latest.find(item => item.id === post.id);
-      if (!target) return;
-
-      if (!target.comments) target.comments = [];
-      target.comments.push(value);
-
-      savePosts(latest);
-      render();
-    });
-
-    form.append(commentInput,commentButton);
-    commentArea.append(commentList,form);
-    card.append(date,text,reactions,commentArea);
-    feed.append(card);
+  btn.disabled=true;
+  const {error}=await db.from("reactions").insert({
+   post_id:postId,reaction_type:type
   });
-}
 
-input.addEventListener('input',() => {
-  counter.textContent = `${input.value.length} / 500`;
-  publish.disabled = !input.value.trim();
+  if(error){
+   btn.disabled=false;
+   console.error(error);
+   alert("Tepkin kaydedilemedi. Tekrar deneyelim.");
+   return;
+  }
+
+  localStorage.setItem(key,"1");
+  setWait("hemhal-last-reaction");
+  const count=$(`count-${postId}-${type}`);
+  if(count)count.textContent=Number(count.textContent)+1;
+  return;
+ }
+
+ const reportBtn=event.target.closest("button[data-report]");
+ if(reportBtn){
+  const postId=reportBtn.dataset.report;
+  const key=`hemhal-reported-${postId}`;
+  if(localStorage.getItem(key)==="1"){
+   alert("Bu paylaşımı daha önce bildirmişsin.");
+   return;
+  }
+  const remaining=waitRemaining("hemhal-last-report",30);
+  if(remaining>0){
+   alert(waitMessage(remaining));
+   return;
+  }
+
+  const choice=prompt(
+   "Şikâyet nedenin?\n1 - Spam veya reklam\n2 - Uygunsuz içerik\n3 - Kişisel bilgi\n4 - Diğer\n\n1, 2, 3 veya 4 yaz."
+  );
+  if(choice===null)return;
+  const reasonMap={
+   "1":"spam","2":"inappropriate","3":"personal_info","4":"other"
+  };
+  const reason=reasonMap[choice.trim()];
+  if(!reason){
+   alert("Lütfen 1, 2, 3 veya 4 seçeneklerinden birini gir.");
+   return;
+  }
+
+  reportBtn.disabled=true;
+  const {error}=await db.from("reports").insert({
+   post_id:postId,
+   reporter_id:visitorId(),
+   reason
+  });
+  reportBtn.disabled=false;
+
+  if(error){
+   console.error(error);
+   alert("Şikâyet gönderilemedi. Daha sonra tekrar deneyebilirsin.");
+   return;
+  }
+  localStorage.setItem(key,"1");
+  setWait("hemhal-last-report");
+  alert("Bildirimin alındı. Teşekkür ederiz.");
+ }
 });
 
-publish.addEventListener('click',() => {
-  const text = input.value.trim();
-  if (!text) return;
+$("posts").addEventListener("submit",async event=>{
+ const form=event.target.closest(".comment-form");
+ if(!form)return;
+ event.preventDefault();
 
-  const posts = getPosts();
+ const input=form.querySelector("input");
+ const content=input.value.trim();
+ if(!content)return;
+ if(content.length>1000){
+  $(`comment-status-${form.dataset.post}`).textContent="Yorum en fazla 1000 karakter olabilir.";
+  return;
+ }
 
-  posts.push({
-    id:crypto.randomUUID(),
-    text,
-    createdAt:Date.now(),
-    reactions:{},
-    comments:[]
-  });
+ const remaining=waitRemaining("hemhal-last-comment",15);
+ if(remaining>0){
+  $(`comment-status-${form.dataset.post}`).textContent=waitMessage(remaining);
+  return;
+ }
 
-  savePosts(posts);
-  input.value = '';
-  counter.textContent = '0 / 500';
-  publish.disabled = true;
-  render();
+ const postId=form.dataset.post;
+ const submit=form.querySelector("button");
+ submit.disabled=true;
+
+ const {data,error}=await db.from("comments")
+  .insert({post_id:postId,content}).select().single();
+
+ submit.disabled=false;
+ if(error){
+  $(`comment-status-${postId}`).textContent="Yorum gönderilemedi. Tekrar deneyelim.";
+  console.error(error);
+  return;
+ }
+
+ setWait("hemhal-last-comment");
+ const list=$(`comments-${postId}`);
+ if(list.querySelector(".muted"))list.innerHTML="";
+ const comment=document.createElement("div");
+ comment.className="comment";
+ comment.textContent=data.content;
+ list.appendChild(comment);
+ input.value="";
+
+ const title=$(`comment-title-${postId}`);
+ const current=Number(title.textContent.match(/\d+/)?.[0]||0);
+ title.textContent=`💬 Yorumlar (${current+1})`;
 });
 
-const savedMoods = getMoods();
-const currentMood = savedMoods[TODAY]?.localUser;
+async function loadMoods(){
+ const {data,error}=await db.from("moods")
+  .select("mood").eq("mood_date",today());
 
-if (currentMood) {
-  document.querySelectorAll('.mood').forEach(button => {
-    button.classList.toggle('selected',button.dataset.mood === currentMood);
+ if(error){
+  $("moodResult").textContent="Günün ruh hâli yüklenemedi.";
+  console.error(error);
+  return;
+ }
+
+ const totals={};
+ Object.keys(moods).forEach(m=>totals[m]=0);
+ (data||[]).forEach(item=>{
+  if(totals[item.mood]!==undefined)totals[item.mood]++;
+ });
+
+ const total=Object.values(totals).reduce((a,b)=>a+b,0);
+ if(!total){
+  $("moodResult").textContent="Bugünün rengini henüz birlikte seçmedik.";
+  return;
+ }
+
+ const highest=Math.max(...Object.values(totals));
+ const winner=Object.keys(totals).find(m=>totals[m]===highest);
+ document.body.dataset.mood=winner;
+ $("moodResult").textContent=
+  `Bugün ${moodNames[winner]} ruh hâli önde ${moods[winner]} · ${total} kişi oy verdi.`;
+
+ const voted=localStorage.getItem("hemhal-voted-"+today());
+ if(voted){
+  document.querySelectorAll(".mood").forEach(b=>{
+   b.classList.toggle("selected",b.dataset.mood===voted);
+   b.disabled=true;
   });
+ }
 }
 
-updateMoodColor();
-render();
+$("moodButtons").addEventListener("click",async event=>{
+ const btn=event.target.closest(".mood");
+ if(!btn)return;
+
+ const date=today();
+ if(localStorage.getItem("hemhal-voted-"+date)){
+  $("moodResult").textContent="Bugün ruh hâlini zaten seçtin. Yarın tekrar görüşelim. 💜";
+  return;
+ }
+
+ document.querySelectorAll(".mood").forEach(b=>b.disabled=true);
+ const {error}=await db.from("moods").insert({
+  visitor_id:visitorId(),
+  mood:btn.dataset.mood,
+  mood_date:date
+ });
+
+ if(error){
+  console.error(error);
+  $("moodResult").textContent="Seçimin kaydedilemedi. Tekrar deneyelim.";
+  document.querySelectorAll(".mood").forEach(b=>b.disabled=false);
+  return;
+ }
+
+ localStorage.setItem("hemhal-voted-"+date,btn.dataset.mood);
+ await loadMoods();
+});
+
+loadPosts();
+loadMoods();
 </script>
 </body>
 </html>
