@@ -1,202 +1,348 @@
 
-<!doctype html>
+<!DOCTYPE html>
 <html lang="tr">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>İçimde Kaldı — Anonim paylaşım</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hemhal</title>
 <style>
-:root{--bg:#f6f3ff;--ink:#29243a;--muted:#716b83;--card:#fff;--purple:#7558c8;--soft:#eee8ff;--line:#e8e1f4}
-*{box-sizing:border-box}
-body{margin:0;background:linear-gradient(145deg,#f7f4ff,#fff8f2);color:var(--ink);font:16px/1.5 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
-header{padding:34px 18px 22px;text-align:center}
-header .logo{font-size:14px;letter-spacing:.12em;text-transform:uppercase;color:var(--purple);font-weight:800}
-h1{font-size:clamp(30px,6vw,48px);line-height:1.08;margin:12px 0}
-header p{max-width:520px;margin:12px auto;color:var(--muted)}
-main{width:min(720px,calc(100% - 28px));margin:0 auto 50px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:20px;margin:16px 0;box-shadow:0 8px 28px #49336b0a}
-label{display:block;font-weight:700;margin-bottom:10px}
-textarea{width:100%;min-height:120px;resize:vertical;border:1px solid #ddd4ef;border-radius:14px;padding:14px;font:inherit;outline:none}
-textarea:focus{border-color:var(--purple);box-shadow:0 0 0 3px #7558c81c}
-.row{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:12px;color:var(--muted);font-size:13px}
-button{border:0;border-radius:999px;padding:11px 18px;background:var(--purple);color:white;font:inherit;font-weight:700;cursor:pointer}
-button:disabled{opacity:.45;cursor:not-allowed}
-.notice{font-size:13px;color:var(--muted);background:var(--soft);border-radius:12px;padding:12px;margin-top:12px}
-.feed-title{display:flex;justify-content:space-between;align-items:center;margin:24px 4px 8px}
-.feed-title h2{font-size:20px;margin:0}
-.post{white-space:pre-wrap;overflow-wrap:anywhere;font-size:17px;margin:0 0 14px}
-.post-meta{font-size:12px;color:var(--muted);margin-bottom:10px}
-.reactions{display:flex;gap:8px;flex-wrap:wrap}
-.reaction{background:#f4f0fb;color:#5b477e;padding:8px 12px;font-size:13px}
-.empty{text-align:center;color:var(--muted);padding:24px}
-.footer{text-align:center;color:var(--muted);font-size:12px;padding:12px}
-.toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:#29243a;color:#fff;padding:12px 18px;border-radius:14px;display:none;max-width:90%;text-align:center}
+:root {
+  --ink:#29243a;
+  --muted:#777287;
+  --paper:#fffdfb;
+  --accent:#7862a8;
+  --line:#e9e4ee;
+  --mood:#f7f3fb;
+}
+* {box-sizing:border-box}
+body {
+  margin:0;
+  min-height:100vh;
+  background:linear-gradient(135deg,var(--mood),#fff8f1);
+  color:var(--ink);
+  font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+  transition:background .5s;
+}
+main {width:min(720px,calc(100% - 32px));margin:42px auto}
+header{text-align:center;margin-bottom:28px}
+.mark {
+  display:inline-grid;place-items:center;width:48px;height:48px;
+  border-radius:16px;background:#eee9f7;color:var(--accent);
+  font-size:25px;margin-bottom:12px
+}
+h1 {font-family:Georgia,serif;font-size:clamp(38px,7vw,52px);margin:0 0 12px;letter-spacing:-1.5px}
+.lead {font-family:Georgia,serif;font-size:23px;line-height:1.4;margin:0 0 12px}
+.intro {color:var(--muted);line-height:1.7;max-width:520px;margin:auto}
+.panel {
+  background:rgba(255,255,255,.9);border:1px solid var(--line);
+  border-radius:22px;padding:24px;
+  box-shadow:0 14px 40px rgba(48,35,75,.06);margin-bottom:20px
+}
+h2 {font-family:Georgia,serif;font-size:23px;margin:0}
+.section-note {color:var(--muted);font-size:13px;line-height:1.6;margin:8px 0 18px}
+.moods {display:flex;justify-content:center;gap:12px;flex-wrap:wrap}
+.mood {
+  border:1px solid var(--line);background:#fff;border-radius:16px;
+  width:76px;height:76px;padding:8px;color:var(--ink);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  gap:4px;font-size:12px
+}
+.mood span {font-size:27px}
+.mood.selected {border:2px solid var(--accent);background:#f3effa}
+.mood:disabled {opacity:.8;cursor:default}
+.mood-result {text-align:center;color:var(--muted);font-size:13px;margin-top:16px}
+label {display:block;font-weight:650;margin-bottom:12px}
+textarea,input {
+  width:100%;border:1px solid var(--line);border-radius:14px;
+  padding:14px;font:inherit;line-height:1.6;outline:none;background:#fff;color:var(--ink)
+}
+textarea {min-height:120px;resize:vertical}
+textarea:focus,input:focus {border-color:var(--accent);box-shadow:0 0 0 3px rgba(120,98,168,.12)}
+.meta {display:flex;justify-content:space-between;color:var(--muted);font-size:13px;margin:9px 2px 16px}
+button {cursor:pointer;font:inherit}
+.primary {
+  border:0;border-radius:12px;background:var(--accent);color:white;
+  padding:13px 20px;font-weight:650
+}
+.primary:disabled {opacity:.45;cursor:not-allowed}
+.notice {color:var(--muted);font-size:12px;line-height:1.6;margin:15px 2px 0}
+.feed-head {display:flex;justify-content:space-between;align-items:center;margin:32px 4px 14px;gap:10px}
+#count {color:var(--muted);font-size:13px;white-space:nowrap}
+.post {
+  background:rgba(255,255,255,.9);border:1px solid var(--line);
+  border-radius:18px;padding:19px;margin-bottom:13px
+}
+.post p {white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.65;margin:0 0 15px}
+.post-date {color:var(--muted);font-size:11px;margin-bottom:12px}
+.reactions {display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
+.reaction {
+  background:#f3eff8;color:#5d4c83;border:1px solid transparent;
+  padding:8px 11px;border-radius:20px;font-size:13px
+}
+.reaction:hover,.reaction.active {border-color:var(--accent);background:#e9e1f5}
+.comment-area {border-top:1px solid var(--line);padding-top:14px;margin-top:14px}
+.comment-list {margin-bottom:12px}
+.comment {font-size:13px;line-height:1.5;padding:8px 10px;background:#faf8fc;border-radius:10px;margin:6px 0;overflow-wrap:anywhere}
+.comment-form {display:flex;gap:8px}
+.comment-form input {min-width:0;padding:10px;font-size:13px}
+.comment-form button {flex-shrink:0;border:0;background:#eee9f7;color:#5d4c83;border-radius:10px;padding:0 13px;font-size:13px}
+.empty {text-align:center;color:var(--muted);padding:28px 12px;border:1px dashed #dcd4e7;border-radius:16px}
+footer {text-align:center;color:var(--muted);font-size:12px;margin:28px 0}
+@media(max-width:520px) {
+  main{margin:30px auto}
+  .panel{padding:18px}
+  .moods{gap:7px}
+  .mood{width:65px;height:70px}
+  .feed-head{align-items:flex-end}
+}
 </style>
 </head>
 <body>
+<main>
 <header>
-<div class="logo">✦ İçimde Kaldı</div>
-<h1>Bazen yazmak,<br>biraz hafifletir.</h1>
-<p>İçinde tuttuğun bir düşünceyi, isimsizce bırak. Belki bir başkasına da yalnız olmadığını hatırlatırsın.</p>
+  <div class="mark">✦</div>
+  <h1>Hemhal</h1>
+  <p class="lead">Bazen yazmak,<br>biraz hafifletir.</p>
+  <p class="intro">İçinde tuttuğun bir düşünceyi, isimsizce bırak. Belki bir başkasına da yalnız olmadığını hatırlatırsın.</p>
 </header>
 
-<main>
-<section class="card">
-<label for="message">İçinden ne geçiyor?</label>
-<textarea id="message" maxlength="500" placeholder="Buraya içinden geçenleri yazabilirsin…"></textarea>
-<div class="row">
-<span id="count">0 / 500</span>
-<button id="publish" disabled>Anonim paylaş</button>
-</div>
-<div class="notice">
-Paylaşımların herkese açık olarak yayınlanır. Gerçek adını, adresini, telefonunu veya seni tanımlayabilecek özel bilgileri yazma.
-</div>
+<section class="panel">
+  <h2>Bugün nasıl hissediyorsun?</h2>
+  <p class="section-note">Bir emoji seç. Bugünün Hemhal rengini birlikte belirleyelim.</p>
+  <div class="moods" id="moods">
+    <button class="mood" data-mood="mutlu"><span>😊</span>Mutlu</button>
+    <button class="mood" data-mood="huzurlu"><span>😌</span>Huzurlu</button>
+    <button class="mood" data-mood="uzgun"><span>😔</span>Üzgün</button>
+    <button class="mood" data-mood="kaygili"><span>😟</span>Kaygılı</button>
+    <button class="mood" data-mood="yorgun"><span>😴</span>Yorgun</button>
+  </div>
+  <div class="mood-result" id="moodResult">Bugünün rengini sen de belirleyebilirsin.</div>
 </section>
 
-<div class="feed-title">
-<h2>Birilerinin içinden geçenler</h2>
-<span id="postCount" class="post-meta">Yükleniyor...</span>
-</div>
-<section id="feed">
-<div class="card empty">Paylaşımlar yükleniyor...</div>
+<section class="panel">
+  <label for="thought">İçinden ne geçiyor?</label>
+  <textarea id="thought" maxlength="500" placeholder="Buraya içinden geçenleri yaz..."></textarea>
+  <div class="meta"><span id="counter">0 / 500</span><span>İsimsiz paylaş</span></div>
+  <button class="primary" id="publish" disabled>Anonim paylaş</button>
+  <p class="notice">Lütfen gerçek adını, adresini, telefonunu veya seni tanımlayabilecek bilgileri paylaşma.</p>
 </section>
-<div class="footer">Nazik ol. Yargılamadan oku, destekle. · İçimde Kaldı</div>
+
+<div class="feed-head">
+  <h2>Birilerinin içinden geçenler</h2>
+  <span id="count">0 paylaşım</span>
+</div>
+<section id="feed" aria-live="polite">
+  <div class="empty">Henüz paylaşım yok. İlk sözü sen bırakabilirsin.</div>
+</section>
+<footer>Nazik ol. Yargılamadan oku, destekle. · Hemhal</footer>
 </main>
 
-<div class="toast" id="toast" role="status"></div>
-
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
-const SUPABASE_URL = 'https://vbsillukmukljwrecgud.supabase.co';
-const SUPABASE_PUBLISHABLE_KEY = 'sb_publishable_0vFwO5u99Oycr40RgVetGQ_OnFYSVEC';
+const input = document.getElementById('thought');
+const counter = document.getElementById('counter');
+const publish = document.getElementById('publish');
+const feed = document.getElementById('feed');
+const count = document.getElementById('count');
+const moodResult = document.getElementById('moodResult');
 
-const client = supabase.createClient(
-  SUPABASE_URL,
-  SUPABASE_PUBLISHABLE_KEY
-);
+const POST_KEY = 'hemhal-posts-v1';
+const MOOD_KEY = 'hemhal-moods-v1';
+const TODAY = new Date().toLocaleDateString('en-CA');
 
-const textArea = document.querySelector('#message');
-const publish = document.querySelector('#publish');
-const count = document.querySelector('#count');
-const feed = document.querySelector('#feed');
-const postCount = document.querySelector('#postCount');
-const toast = document.querySelector('#toast');
+const moodInfo = {
+  mutlu:   {color:'#f8edc9',label:'Mutlu',emoji:'😊'},
+  huzurlu: {color:'#e3f0e5',label:'Huzurlu',emoji:'😌'},
+  uzgun:   {color:'#e3eaf7',label:'Üzgün',emoji:'😔'},
+  kaygili: {color:'#eee5f5',label:'Kaygılı',emoji:'😟'},
+  yorgun:  {color:'#e9e5f0',label:'Yorgun',emoji:'😴'}
+};
 
-function showToast(message) {
-  toast.textContent = message;
-  toast.style.display = 'block';
-  setTimeout(() => toast.style.display = 'none', 10000);
+function read(key,fallback) {
+  try { return JSON.parse(localStorage.getItem(key)) || fallback; }
+  catch { return fallback; }
+}
+function getPosts() { return read(POST_KEY,[]); }
+function savePosts(posts) {
+  localStorage.setItem(POST_KEY,JSON.stringify(posts));
+}
+function getMoods() { return read(MOOD_KEY,{}); }
+
+function updateMoodColor() {
+  const moods = getMoods();
+  const todayMoods = moods[TODAY] || {};
+  const totals = {};
+  Object.values(todayMoods).forEach(m => {
+    totals[m] = (totals[m] || 0) + 1;
+  });
+
+  let winner = null;
+  let highest = 0;
+  Object.entries(totals).forEach(([mood,total]) => {
+    if (total > highest) {
+      winner = mood;
+      highest = total;
+    }
+  });
+
+  if (winner) {
+    document.documentElement.style.setProperty('--mood',moodInfo[winner].color);
+    moodResult.textContent =
+      `Bugünün ortak ruh hâli: ${moodInfo[winner].emoji} ${moodInfo[winner].label} · ${highest} seçim`;
+  } else {
+    moodResult.textContent = 'Bugünün rengini sen de belirleyebilirsin.';
+  }
 }
 
-textArea.addEventListener('input', () => {
-  count.textContent = `${textArea.value.length} / 500`;
-  publish.disabled = !textArea.value.trim();
+function selectMood(mood) {
+  const moods = getMoods();
+  if (!moods[TODAY]) moods[TODAY] = {};
+  moods[TODAY].localUser = mood;
+  localStorage.setItem(MOOD_KEY,JSON.stringify(moods));
+
+  document.querySelectorAll('.mood').forEach(button => {
+    button.classList.toggle('selected',button.dataset.mood === mood);
+  });
+  updateMoodColor();
+}
+
+document.querySelectorAll('.mood').forEach(button => {
+  button.addEventListener('click',() => selectMood(button.dataset.mood));
 });
 
-async function loadPosts() {
-  feed.innerHTML = '<div class="card empty">Paylaşımlar yükleniyor...</div>';
-
-  const { data, error } = await client
-    .from('posts')
-    .select('id, content, created_at, support_count')
-    .order('created_at', { ascending: false });
-
-  if (error) {
-    feed.innerHTML = '<div class="card empty">Paylaşımlar yüklenemedi. Lütfen tekrar dene.</div>';
-    postCount.textContent = 'Bağlantı hatası';
-    console.error(error);
-    showToast('Hata: ' + error.message + ' | ' + (error.hint || '') + ' | Kod: ' + (error.code || 'yok'));
-    return;
-  }
-
-  render(data || []);
-}
-
-function render(posts) {
-  feed.innerHTML = '';
-  postCount.textContent = `${posts.length} paylaşım`;
+function render() {
+  const posts = getPosts().sort((a,b) => b.createdAt-a.createdAt);
+  count.textContent = `${posts.length} paylaşım`;
+  feed.replaceChildren();
 
   if (!posts.length) {
-    feed.innerHTML = '<div class="card empty">Henüz paylaşım yok. İlk düşünceyi sen bırakabilirsin. ✨</div>';
+    const empty = document.createElement('div');
+    empty.className = 'empty';
+    empty.textContent = 'Henüz paylaşım yok. İlk sözü sen bırakabilirsin.';
+    feed.append(empty);
     return;
   }
 
   posts.forEach(post => {
     const card = document.createElement('article');
-    card.className = 'card';
+    card.className = 'post';
 
-    const meta = document.createElement('div');
-    meta.className = 'post-meta';
-
-    const date = new Date(post.created_at);
-    meta.textContent = 'Anonim · ' + date.toLocaleString('tr-TR');
-
-    const body = document.createElement('p');
-    body.className = 'post';
-    body.textContent = post.content;
-
-    const actions = document.createElement('div');
-    actions.className = 'reactions';
-
-    const support = document.createElement('button');
-    support.className = 'reaction';
-    support.textContent = `Yalnız değilsin · ${post.support_count || 0}`;
-
-    support.addEventListener('click', async () => {
-      support.disabled = true;
-
-      const { error } = await client.rpc('add_support', {
-        post_id: post.id
-      });
-
-      if (error) {
-        showToast('Destek gönderilemedi. Tekrar deneyebilirsin.');
-        console.error(error);
-        showToast('Hata: ' + error.message + ' | ' + (error.hint || '') + ' | Kod: ' + (error.code || 'yok'));
-        support.disabled = false;
-        return;
-      }
-
-      showToast('Desteğin iletildi ❤️');
-      await loadPosts();
+    const date = document.createElement('div');
+    date.className = 'post-date';
+    date.textContent = new Date(post.createdAt).toLocaleString('tr-TR',{
+      day:'numeric',month:'long',hour:'2-digit',minute:'2-digit'
     });
 
-    actions.append(support);
-    card.append(meta, body, actions);
+    const text = document.createElement('p');
+    text.textContent = post.text;
+
+    const reactions = document.createElement('div');
+    reactions.className = 'reactions';
+
+    const reactionTypes = [
+      {key:'understand',label:'♡ Anlıyorum'},
+      {key:'alone',label:'✦ Yalnız değilsin'},
+      {key:'support',label:'☀ Yanındayım'}
+    ];
+
+    reactionTypes.forEach(type => {
+      const button = document.createElement('button');
+      button.className = 'reaction';
+      button.type = 'button';
+      const total = post.reactions?.[type.key] || 0;
+      button.textContent = `${type.label} · ${total}`;
+      button.addEventListener('click',() => {
+        const latest = getPosts();
+        const target = latest.find(p => p.id === post.id);
+        if (!target) return;
+        if (!target.reactions) target.reactions = {};
+        target.reactions[type.key] = (target.reactions[type.key] || 0) + 1;
+        savePosts(latest);
+        render();
+      });
+      reactions.append(button);
+    });
+
+    const commentArea = document.createElement('div');
+    commentArea.className = 'comment-area';
+
+    const commentList = document.createElement('div');
+    commentList.className = 'comment-list';
+
+    (post.comments || []).forEach(comment => {
+      const item = document.createElement('div');
+      item.className = 'comment';
+      item.textContent = comment;
+      commentList.append(item);
+    });
+
+    const form = document.createElement('form');
+    form.className = 'comment-form';
+
+    const commentInput = document.createElement('input');
+    commentInput.type = 'text';
+    commentInput.maxLength = 250;
+    commentInput.placeholder = 'Nazik bir yorum bırak...';
+    commentInput.setAttribute('aria-label','Yorum yaz');
+
+    const commentButton = document.createElement('button');
+    commentButton.type = 'submit';
+    commentButton.textContent = 'Yorum yap';
+
+    form.addEventListener('submit',event => {
+      event.preventDefault();
+      const value = commentInput.value.trim();
+      if (!value) return;
+      const latest = getPosts();
+      const target = latest.find(p => p.id === post.id);
+      if (!target) return;
+      if (!target.comments) target.comments = [];
+      target.comments.push(value);
+      savePosts(latest);
+      render();
+    });
+
+    form.append(commentInput,commentButton);
+    commentArea.append(commentList,form);
+    card.append(date,text,reactions,commentArea);
     feed.append(card);
   });
 }
 
-publish.addEventListener('click', async () => {
-  const message = textArea.value.trim();
-
-  if (!message || message.length > 500) return;
-
-  publish.disabled = true;
-  publish.textContent = 'Paylaşılıyor...';
-
-  const { error } = await client
-    .from('posts')
-    .insert({ content: message });
-
-  if (error) {
-    showToast('Paylaşım yapılamadı. Tekrar deneyebilirsin.');
-    console.error(error);
-    publish.textContent = 'Anonim paylaş';
-    publish.disabled = false;
-    return;
-  }
-
-  textArea.value = '';
-  count.textContent = '0 / 500';
-  publish.textContent = 'Anonim paylaş';
-
-  showToast('Paylaşımın yayınlandı! ❤️');
-  await loadPosts();
-  publish.disabled = true;
+input.addEventListener('input',() => {
+  counter.textContent = `${input.value.length} / 500`;
+  publish.disabled = !input.value.trim();
 });
 
-loadPosts();
+publish.addEventListener('click',() => {
+  const text = input.value.trim();
+  if (!text) return;
+
+  const posts = getPosts();
+  posts.push({
+    id: crypto.randomUUID(),
+    text,
+    createdAt: Date.now(),
+    reactions: {},
+    comments: []
+  });
+
+  savePosts(posts);
+  input.value = '';
+  counter.textContent = '0 / 500';
+  publish.disabled = true;
+  render();
+});
+
+const savedMoods = getMoods();
+const currentMood = savedMoods[TODAY]?.localUser;
+if (currentMood) {
+  document.querySelectorAll('.mood').forEach(button => {
+    button.classList.toggle('selected',button.dataset.mood === currentMood);
+  });
+}
+
+updateMoodColor();
+render();
 </script>
 </body>
 </html>
