@@ -186,7 +186,32 @@ function read(key,fallback) {
   try { return JSON.parse(localStorage.getItem(key)) || fallback; }
   catch { return fallback; }
 }
-function getPosts() { return read(POST_KEY,[]); }
+function getPosts() {
+  const current = read(POST_KEY, null);
+
+  if (Array.isArray(current) && current.length > 0) {
+    return current;
+  }
+
+  const old = read('icimde-kaldi-posts-v1', []);
+
+  if (Array.isArray(old) && old.length > 0) {
+    const migrated = old.map((post, index) => ({
+      id: post.id || `old-${index}`,
+      text: post.text,
+      createdAt: post.createdAt || Date.now(),
+      reactions: {
+        alone: post.likes || 0
+      },
+      comments: []
+    }));
+
+    localStorage.setItem(POST_KEY, JSON.stringify(migrated));
+    return migrated;
+  }
+
+  return Array.isArray(current) ? current : [];
+}
 function savePosts(posts) {
   localStorage.setItem(POST_KEY,JSON.stringify(posts));
 }
