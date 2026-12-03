@@ -9,91 +9,92 @@
 :root {
   --ink:#29243a;
   --muted:#777287;
-  --paper:#fffdfb;
-  --accent:#7862a8;
+  --accent:#7652b5;
   --line:#e9e4ee;
-  --mood:#f7f3fb;
+  --mood:#fff0cf;
 }
 * {box-sizing:border-box}
 body {
   margin:0;
   min-height:100vh;
-  background:linear-gradient(135deg,var(--mood),#fff8f1);
+  background:linear-gradient(135deg,var(--mood),#fff7ed);
   color:var(--ink);
   font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
   transition:background .5s;
 }
 main {width:min(720px,calc(100% - 32px));margin:42px auto}
-header{text-align:center;margin-bottom:28px}
+header {text-align:center;margin-bottom:28px}
 .mark {
   display:inline-grid;place-items:center;width:48px;height:48px;
-  border-radius:16px;background:#eee9f7;color:var(--accent);
+  border-radius:16px;background:#eee4ff;color:#7652b5;
   font-size:25px;margin-bottom:12px
 }
-h1 {font-family:Georgia,serif;font-size:clamp(38px,7vw,52px);margin:0 0 12px;letter-spacing:-1.5px}
+h1 {
+  font-family:Georgia,serif;font-size:clamp(38px,7vw,52px);
+  margin:0 0 12px;letter-spacing:-1.5px
+}
 .lead {font-family:Georgia,serif;font-size:23px;line-height:1.4;margin:0 0 12px}
 .intro {color:var(--muted);line-height:1.7;max-width:520px;margin:auto}
 .panel {
-  background:rgba(255,255,255,.9);border:1px solid var(--line);
-  border-radius:22px;padding:24px;
-  box-shadow:0 14px 40px rgba(48,35,75,.06);margin-bottom:20px
+  background:rgba(255,255,255,.94);border:1px solid var(--line);
+  border-radius:22px;padding:24px;margin-bottom:20px;
+  box-shadow:0 14px 40px rgba(48,35,75,.07)
 }
 h2 {font-family:Georgia,serif;font-size:23px;margin:0}
 .section-note {color:var(--muted);font-size:13px;line-height:1.6;margin:8px 0 18px}
 .moods {display:flex;justify-content:center;gap:12px;flex-wrap:wrap}
 .mood {
-  border:1px solid var(--line);background:#fff;border-radius:16px;
+  border:1px solid var(--line);background:white;border-radius:16px;
   width:76px;height:76px;padding:8px;color:var(--ink);
   display:flex;flex-direction:column;align-items:center;justify-content:center;
-  gap:4px;font-size:12px
+  gap:4px;font-size:12px;transition:.2s
 }
 .mood span {font-size:27px}
-.mood.selected {border:2px solid var(--accent);background:#f3effa}
-.mood:disabled {opacity:.8;cursor:default}
+.mood.selected {border:2px solid #7652b5;background:#eee4ff;transform:translateY(-3px)}
 .mood-result {text-align:center;color:var(--muted);font-size:13px;margin-top:16px}
 label {display:block;font-weight:650;margin-bottom:12px}
 textarea,input {
   width:100%;border:1px solid var(--line);border-radius:14px;
-  padding:14px;font:inherit;line-height:1.6;outline:none;background:#fff;color:var(--ink)
+  padding:14px;font:inherit;line-height:1.6;outline:none;
+  background:white;color:var(--ink)
 }
 textarea {min-height:120px;resize:vertical}
-textarea:focus,input:focus {border-color:var(--accent);box-shadow:0 0 0 3px rgba(120,98,168,.12)}
+textarea:focus,input:focus {border-color:var(--accent);box-shadow:0 0 0 3px rgba(120,82,181,.12)}
 .meta {display:flex;justify-content:space-between;color:var(--muted);font-size:13px;margin:9px 2px 16px}
 button {cursor:pointer;font:inherit}
 .primary {
-  border:0;border-radius:12px;background:var(--accent);color:white;
-  padding:13px 20px;font-weight:650
+  border:0;border-radius:12px;background:var(--accent);
+  color:white;padding:13px 20px;font-weight:650
 }
 .primary:disabled {opacity:.45;cursor:not-allowed}
 .notice {color:var(--muted);font-size:12px;line-height:1.6;margin:15px 2px 0}
 .feed-head {display:flex;justify-content:space-between;align-items:center;margin:32px 4px 14px;gap:10px}
 #count {color:var(--muted);font-size:13px;white-space:nowrap}
 .post {
-  background:rgba(255,255,255,.9);border:1px solid var(--line);
+  background:rgba(255,255,255,.95);border:1px solid var(--line);
   border-radius:18px;padding:19px;margin-bottom:13px
 }
 .post p {white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.65;margin:0 0 15px}
 .post-date {color:var(--muted);font-size:11px;margin-bottom:12px}
 .reactions {display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
 .reaction {
-  background:#f3eff8;color:#5d4c83;border:1px solid transparent;
-  padding:8px 11px;border-radius:20px;font-size:13px
+  background:#eee4ff;color:#5d438c;border:1px solid transparent;
+  padding:9px 12px;border-radius:20px;font-size:13px
 }
-.reaction:hover,.reaction.active {border-color:var(--accent);background:#e9e1f5}
+.reaction:hover {border-color:#7652b5;background:#e2d3ff}
 .comment-area {border-top:1px solid var(--line);padding-top:14px;margin-top:14px}
-.comment-list {margin-bottom:12px}
-.comment {font-size:13px;line-height:1.5;padding:8px 10px;background:#faf8fc;border-radius:10px;margin:6px 0;overflow-wrap:anywhere}
-.comment-form {display:flex;gap:8px}
+.comment {font-size:13px;line-height:1.5;padding:9px 11px;background:#faf8fc;border-radius:10px;margin:6px 0;overflow-wrap:anywhere}
+.comment-form {display:flex;gap:8px;margin-top:10px}
 .comment-form input {min-width:0;padding:10px;font-size:13px}
-.comment-form button {flex-shrink:0;border:0;background:#eee9f7;color:#5d4c83;border-radius:10px;padding:0 13px;font-size:13px}
+.comment-form button {flex-shrink:0;border:0;background:#eee4ff;color:#5d438c;border-radius:10px;padding:0 13px;font-size:13px}
 .empty {text-align:center;color:var(--muted);padding:28px 12px;border:1px dashed #dcd4e7;border-radius:16px}
 footer {text-align:center;color:var(--muted);font-size:12px;margin:28px 0}
 @media(max-width:520px) {
-  main{margin:30px auto}
-  .panel{padding:18px}
-  .moods{gap:7px}
-  .mood{width:65px;height:70px}
-  .feed-head{align-items:flex-end}
+  main {margin:30px auto}
+  .panel {padding:18px}
+  .moods {gap:7px}
+  .mood {width:65px;height:70px}
+  .feed-head {align-items:flex-end}
 }
 </style>
 </head>
@@ -131,9 +132,7 @@ footer {text-align:center;color:var(--muted);font-size:12px;margin:28px 0}
   <h2>Birilerinin içinden geçenler</h2>
   <span id="count">0 paylaşım</span>
 </div>
-<section id="feed" aria-live="polite">
-  <div class="empty">Henüz paylaşım yok. İlk sözü sen bırakabilirsin.</div>
-</section>
+<section id="feed" aria-live="polite"></section>
 <footer>Nazik ol. Yargılamadan oku, destekle. · Hemhal</footer>
 </main>
 
@@ -147,86 +146,71 @@ const moodResult = document.getElementById('moodResult');
 
 const POST_KEY = 'hemhal-posts-v1';
 const OLD_POST_KEY = 'icimde-kaldi-posts-v1';
-
-function getPosts() {
-  try {
-    const current = JSON.parse(localStorage.getItem(POST_KEY));
-    if (Array.isArray(current)) return current;
-
-    const old = JSON.parse(localStorage.getItem(OLD_POST_KEY) || '[]');
-
-    const migrated = old.map((post, index) => ({
-      id: post.id || `old-${index}-${Date.now()}`,
-      text: post.text,
-      createdAt: post.createdAt || Date.now(),
-      reactions: {
-        alone: post.likes || 0
-      },
-      comments: []
-    }));
-
-    localStorage.setItem(POST_KEY, JSON.stringify(migrated));
-    return migrated;
-  } catch {
-    return [];
-  }
-}
 const MOOD_KEY = 'hemhal-moods-v1';
 const TODAY = new Date().toLocaleDateString('en-CA');
 
 const moodInfo = {
-  mutlu:   {color:'#f8edc9',label:'Mutlu',emoji:'😊'},
-  huzurlu: {color:'#e3f0e5',label:'Huzurlu',emoji:'😌'},
-  uzgun:   {color:'#e3eaf7',label:'Üzgün',emoji:'😔'},
-  kaygili: {color:'#eee5f5',label:'Kaygılı',emoji:'😟'},
-  yorgun:  {color:'#e9e5f0',label:'Yorgun',emoji:'😴'}
+  mutlu:{color:'#ffe28a',label:'Mutlu',emoji:'😊'},
+  huzurlu:{color:'#a8e6b5',label:'Huzurlu',emoji:'😌'},
+  uzgun:{color:'#a9d6ff',label:'Üzgün',emoji:'😔'},
+  kaygili:{color:'#d9b8ff',label:'Kaygılı',emoji:'😟'},
+  yorgun:{color:'#c7b9ed',label:'Yorgun',emoji:'😴'}
 };
 
 function read(key,fallback) {
-  try { return JSON.parse(localStorage.getItem(key)) || fallback; }
-  catch { return fallback; }
+  try {
+    const value = JSON.parse(localStorage.getItem(key));
+    return value === null ? fallback : value;
+  } catch {
+    return fallback;
+  }
 }
+
 function getPosts() {
-  const current = read(POST_KEY, null);
+  const current = read(POST_KEY,null);
 
   if (Array.isArray(current) && current.length > 0) {
     return current;
   }
 
-  const old = read('icimde-kaldi-posts-v1', []);
+  const old = read(OLD_POST_KEY,[]);
 
   if (Array.isArray(old) && old.length > 0) {
-    const migrated = old.map((post, index) => ({
-      id: post.id || `old-${index}`,
-      text: post.text,
-      createdAt: post.createdAt || Date.now(),
-      reactions: {
-        alone: post.likes || 0
-      },
-      comments: []
+    const migrated = old.map((post,index) => ({
+      id:post.id || `old-${index}`,
+      text:post.text,
+      createdAt:post.createdAt || Date.now(),
+      reactions:{alone:post.likes || 0},
+      comments:[]
     }));
 
-    localStorage.setItem(POST_KEY, JSON.stringify(migrated));
+    localStorage.setItem(POST_KEY,JSON.stringify(migrated));
     return migrated;
   }
 
   return Array.isArray(current) ? current : [];
 }
+
 function savePosts(posts) {
   localStorage.setItem(POST_KEY,JSON.stringify(posts));
 }
-function getMoods() { return read(MOOD_KEY,{}); }
+
+function getMoods() {
+  return read(MOOD_KEY,{});
+}
 
 function updateMoodColor() {
   const moods = getMoods();
   const todayMoods = moods[TODAY] || {};
   const totals = {};
-  Object.values(todayMoods).forEach(m => {
-    totals[m] = (totals[m] || 0) + 1;
+
+  Object.values(todayMoods).forEach(mood => {
+    totals[mood] = (totals[mood] || 0) + 1;
   });
 
   let winner = null;
   let highest = 0;
+
   Object.entries(totals).forEach(([mood,total]) => {
     if (total > highest) {
       winner = mood;
@@ -234,7 +218,7 @@ function updateMoodColor() {
     }
   });
 
-  if (winner) {
+  if (winner && moodInfo[winner]) {
     document.documentElement.style.setProperty('--mood',moodInfo[winner].color);
     moodResult.textContent =
       `Bugünün ortak ruh hâli: ${moodInfo[winner].emoji} ${moodInfo[winner].label} · ${highest} seçim`;
@@ -245,13 +229,16 @@ function updateMoodColor() {
 
 function selectMood(mood) {
   const moods = getMoods();
+
   if (!moods[TODAY]) moods[TODAY] = {};
+
   moods[TODAY].localUser = mood;
   localStorage.setItem(MOOD_KEY,JSON.stringify(moods));
 
   document.querySelectorAll('.mood').forEach(button => {
     button.classList.toggle('selected',button.dataset.mood === mood);
   });
+
   updateMoodColor();
 }
 
@@ -260,7 +247,7 @@ document.querySelectorAll('.mood').forEach(button => {
 });
 
 function render() {
-  const posts = getPosts().sort((a,b) => b.createdAt-a.createdAt);
+  const posts = getPosts().slice().sort((a,b) => b.createdAt-a.createdAt);
   count.textContent = `${posts.length} paylaşım`;
   feed.replaceChildren();
 
@@ -288,27 +275,30 @@ function render() {
     const reactions = document.createElement('div');
     reactions.className = 'reactions';
 
-    const reactionTypes = [
+    const types = [
       {key:'understand',label:'♡ Anlıyorum'},
       {key:'alone',label:'✦ Yalnız değilsin'},
       {key:'support',label:'☀ Yanındayım'}
     ];
 
-    reactionTypes.forEach(type => {
+    types.forEach(type => {
       const button = document.createElement('button');
       button.className = 'reaction';
       button.type = 'button';
-      const total = post.reactions?.[type.key] || 0;
-      button.textContent = `${type.label} · ${total}`;
+      button.textContent = `${type.label} · ${post.reactions?.[type.key] || 0}`;
+
       button.addEventListener('click',() => {
         const latest = getPosts();
-        const target = latest.find(p => p.id === post.id);
+        const target = latest.find(item => item.id === post.id);
         if (!target) return;
+
         if (!target.reactions) target.reactions = {};
         target.reactions[type.key] = (target.reactions[type.key] || 0) + 1;
+
         savePosts(latest);
         render();
       });
+
       reactions.append(button);
     });
 
@@ -316,7 +306,6 @@ function render() {
     commentArea.className = 'comment-area';
 
     const commentList = document.createElement('div');
-    commentList.className = 'comment-list';
 
     (post.comments || []).forEach(comment => {
       const item = document.createElement('div');
@@ -342,11 +331,14 @@ function render() {
       event.preventDefault();
       const value = commentInput.value.trim();
       if (!value) return;
+
       const latest = getPosts();
-      const target = latest.find(p => p.id === post.id);
+      const target = latest.find(item => item.id === post.id);
       if (!target) return;
+
       if (!target.comments) target.comments = [];
       target.comments.push(value);
+
       savePosts(latest);
       render();
     });
@@ -368,12 +360,13 @@ publish.addEventListener('click',() => {
   if (!text) return;
 
   const posts = getPosts();
+
   posts.push({
-    id: crypto.randomUUID(),
+    id:crypto.randomUUID(),
     text,
-    createdAt: Date.now(),
-    reactions: {},
-    comments: []
+    createdAt:Date.now(),
+    reactions:{},
+    comments:[]
   });
 
   savePosts(posts);
@@ -385,6 +378,7 @@ publish.addEventListener('click',() => {
 
 const savedMoods = getMoods();
 const currentMood = savedMoods[TODAY]?.localUser;
+
 if (currentMood) {
   document.querySelectorAll('.mood').forEach(button => {
     button.classList.toggle('selected',button.dataset.mood === currentMood);
