@@ -146,6 +146,31 @@ const count = document.getElementById('count');
 const moodResult = document.getElementById('moodResult');
 
 const POST_KEY = 'hemhal-posts-v1';
+const OLD_POST_KEY = 'icimde-kaldi-posts-v1';
+
+function getPosts() {
+  try {
+    const current = JSON.parse(localStorage.getItem(POST_KEY));
+    if (Array.isArray(current)) return current;
+
+    const old = JSON.parse(localStorage.getItem(OLD_POST_KEY) || '[]');
+
+    const migrated = old.map((post, index) => ({
+      id: post.id || `old-${index}-${Date.now()}`,
+      text: post.text,
+      createdAt: post.createdAt || Date.now(),
+      reactions: {
+        alone: post.likes || 0
+      },
+      comments: []
+    }));
+
+    localStorage.setItem(POST_KEY, JSON.stringify(migrated));
+    return migrated;
+  } catch {
+    return [];
+  }
+}
 const MOOD_KEY = 'hemhal-moods-v1';
 const TODAY = new Date().toLocaleDateString('en-CA');
 
