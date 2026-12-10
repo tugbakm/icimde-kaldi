@@ -379,6 +379,14 @@ async function loadPosts(){
   return `<article class="card post" id="post-${post.id}">
    <div class="post-date">${escapeHTML(formatDate(post.created_at))}</div>
    <div class="post-content">${escapeHTML(post.content)}</div>
+   ${post.image_url ? `
+ <img
+  src="${escapeHTML(post.image_url)}"
+  alt="Gönderiye eklenen fotoğraf"
+  loading="lazy"
+  style="width:100%;max-height:420px;object-fit:contain;border-radius:14px;margin:12px 0"
+ >
+` : ""}
    <div class="reactions">${reactionHTML}</div>
    <div class="post-tools">
     <button class="report-btn" type="button" data-report="${post.id}">⚑ Şikâyet et</button>
