@@ -383,7 +383,8 @@ $("posts").addEventListener("click",async event=>{
   commentLikeBtn.disabled=true;
   const {error}=await db.from("comment_likes").insert({
    comment_id:commentId,
-   visitor_id:visitorId()
+   visitor_id:visitorId(),
+   actor_id:currentUserId
   });
   if(error){
    commentLikeBtn.disabled=false;
