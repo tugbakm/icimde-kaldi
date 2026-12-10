@@ -111,7 +111,12 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:28px 0}
 <div class="container">
 <header>
  <div class="logo">hemhal<span>.</span></div>
- <button class="small-btn" id="themeToggle" type="button">🌙 Koyu tema</button>
+ <div style="display:flex;gap:8px;align-items:center">
+  <button class="small-btn" id="notificationBtn" type="button">
+   🔔 <span id="notificationCount">0</span>
+  </button>
+  <button class="small-btn" id="themeToggle" type="button">🌙 Koyu tema</button>
+ </div>
 </header>
 
 <section class="hero">
