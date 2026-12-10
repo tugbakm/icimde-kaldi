@@ -597,10 +597,22 @@ if(photoFile){
  imageUrl=urlData.publicUrl;
 }
 
+let stickerUrl=null;
+
+try{
+ stickerUrl=await publishSelectedSticker();
+}catch(stickerError){
+ btn.disabled=false;
+ $("postStatus").textContent="Sticker paylaşılırken hata oluştu.";
+ console.error(stickerError);
+ return;
+}
+
 const {error}=await db.from("posts").insert({
  content,
  author_id:currentUserId,
- image_url:imageUrl
+ image_url:imageUrl,
+ sticker_url:stickerUrl
 });
 
 btn.disabled=false;
