@@ -134,6 +134,15 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:28px 0}
  <h2 class="section-title">💭 İçinden geçenleri paylaş</h2>
  <p class="muted">İsmini vermeden, içinden geldiği gibi yaz.</p>
  <textarea id="postInput" maxlength="1000" placeholder="Bugün içinden neler geçiyor?"></textarea>
+ <div class="photo-upload">
+ <label for="photoInput">📷 Fotoğraf ekle</label>
+ <input
+  type="file"
+  id="photoInput"
+  accept="image/jpeg,image/png,image/webp"
+ >
+ <div id="photoPreview"></div>
+</div>
  <div class="form-bottom">
   <span class="counter" id="counter">0 / 1000</span>
   <button class="primary" id="shareBtn" type="button">Anonim paylaş</button>
