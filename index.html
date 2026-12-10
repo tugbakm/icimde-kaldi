@@ -605,6 +605,54 @@ $("moodButtons").addEventListener("click",async event=>{
  localStorage.setItem("hemhal-voted-"+date,btn.dataset.mood);
  await loadMoods();
 });
+ async function loadNotifications(){
+ const {data:{user}}=await db.auth.getUser();
+ if(!user)return;
+
+ const {data,error}=await db.from("notifications")
+  .select("id,event_type,is_read,created_at,post_id,comment_id")
+  .order("created_at",{ascending:false});
+
+ if(error){
+  console.error(error);
+  $("notificationList").textContent="Bildirimler yüklenemedi.";
+  return;
+ }
+
+ const notifications=data||[];
+ const unread=notifications.filter(n=>!n.is_read).length;
+ $("notificationCount").textContent=unread;
+
+ const list=$("notificationList");
+ list.innerHTML="";
+
+ if(!notifications.length){
+  list.textContent="Henüz bildirimin yok. 💜";
+  return;
+ }
+
+ const messages={
+  new_comment:"💬 Birisi gönderine yorum yaptı.",
+  comment_like:"💜 Birisi yorumunu beğendi.",
+  post_reaction:"✨ Birisi gönderine tepki verdi."
+ };
+
+ notifications.forEach(n=>{
+  const item=document.createElement("div");
+  item.className="comment";
+  item.textContent=(messages[n.event_type]||"Yeni bir bildirimin var.")
+   +" "+new Date(n.created_at).toLocaleString("tr-TR");
+  list.appendChild(item);
+ });
+}
+
+$("notificationBtn").addEventListener("click",async()=>{
+ const panel=$("notificationPanel");
+ const isOpen=panel.style.display!=="none";
+ panel.style.display=isOpen?"none":"block";
+
+ if(!isOpen) await loadNotifications();
+});
 
 async function startHemhal(){
   const ready = await initializeAnonymousUser();
