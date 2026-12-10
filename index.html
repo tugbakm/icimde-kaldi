@@ -159,6 +159,33 @@ const SUPABASE_URL = "https://vbsillukmukljwrecgud.supabase.co";
 const SUPABASE_KEY = "sb_publishable_0vFwO5u99Oycr40RgVetGQ_OnFYSVEC";
 
 const db = window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
+ let currentUserId = null;
+
+async function initializeAnonymousUser(){
+  const { data: sessionData, error: sessionError } =
+    await db.auth.getSession();
+
+  if(sessionError){
+    console.error("Oturum kontrolü:", sessionError);
+    return false;
+  }
+
+  if(sessionData.session){
+    currentUserId = sessionData.session.user.id;
+    return true;
+  }
+
+  const { data, error } = await db.auth.signInAnonymously();
+
+  if(error){
+    console.error("Anonim giriş hatası:", error);
+    alert("Hemhal'e bağlanırken bir sorun oluştu. Sayfayı yenileyebilirsin.");
+    return false;
+  }
+
+  currentUserId = data.user.id;
+  return true;
+}
 
 const moods={
  happy:"😊",calm:"😌",sad:"😔",anxious:"🥺",tired:"😴"
