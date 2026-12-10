@@ -275,7 +275,8 @@ $("postInput").addEventListener("input",()=>{
 });
 
 let selectedPhotoUrl=null;
- async function loadMyStickers(){
+ let selectedStickerPath=null;
+async function loadMyStickers(){
  const gallery=$("stickerGallery");
  gallery.innerHTML="Yükleniyor...";
 
@@ -291,26 +292,49 @@ let selectedPhotoUrl=null;
 
  gallery.innerHTML="";
 
- for(const sticker of data||[]){
+ if(!data||!data.length){
+  gallery.textContent="Henüz sticker eklemedin.";
+  return;
+ }
+
+ for(const sticker of data){
   const {data:urlData,error:urlError}=await db.storage
    .from("hemhal-stickers")
    .createSignedUrl(sticker.storage_path,3600);
 
   if(urlError)continue;
 
+  const button=document.createElement("button");
+  button.type="button";
+  button.style.cssText="width:75px;height:75px;border:2px solid transparent;border-radius:12px;background:transparent;cursor:pointer;padding:5px;margin:4px";
+
   const img=document.createElement("img");
   img.src=urlData.signedUrl;
   img.alt="Kişisel sticker";
-  img.style.width="65px";
-  img.style.height="65px";
+  img.style.width="100%";
+  img.style.height="100%";
   img.style.objectFit="contain";
-  img.style.margin="5px";
-  img.style.cursor="pointer";
 
-  gallery.appendChild(img);
+  button.appendChild(img);
+
+  button.addEventListener("click",()=>{
+   selectedStickerPath=
+    selectedStickerPath===sticker.storage_path
+     ? null
+     : sticker.storage_path;
+
+   gallery.querySelectorAll("button").forEach(b=>{
+    b.style.borderColor="transparent";
+   });
+
+   if(selectedStickerPath){
+    button.style.borderColor="#b68ad9";
+   }
+  });
+
+  gallery.appendChild(button);
  }
 }
-
 $("stickerInput").addEventListener("change",async()=>{
  const files=Array.from($("stickerInput").files||[]);
 
