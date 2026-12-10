@@ -322,7 +322,7 @@ async function loadPosts(){
   const commentHTML=pc.map(c=>{
    const likes=commentLikes.filter(l=>String(l.comment_id)===String(c.id));
    const liked=likes.some(l=>l.visitor_id===currentVisitor);
-   return `<div class="comment-row">
+   return `<div class="comment-row" id="comment-${c.id}">
     <div class="comment">${escapeHTML(c.content)}</div>
     <button class="comment-like ${liked?"liked":""}" type="button"
      data-comment-like="${escapeHTML(c.id)}" ${liked?"disabled":""}
