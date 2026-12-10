@@ -1,0 +1,12 @@
+
+{
+  "name": "Hemhal — Birbirimize iyi gelelim",
+  "short_name": "Hemhal",
+  "description": "Bazen yazmak, bazen anlaşılmak yeter.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#fff0e8",
+  "theme_color": "#fff0e8"
+}
