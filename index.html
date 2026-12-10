@@ -413,7 +413,9 @@ $("posts").addEventListener("click",async event=>{
 
   btn.disabled=true;
   const {error}=await db.from("reactions").insert({
-   post_id:postId,reaction_type:type
+   post_id:postId,
+   reaction_type:type,
+   actor_id:currentUserId
   });
 
   if(error){
