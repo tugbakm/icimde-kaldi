@@ -640,8 +640,39 @@ $("moodButtons").addEventListener("click",async event=>{
  notifications.forEach(n=>{
   const item=document.createElement("div");
   item.className="comment";
+  item.style.cursor="pointer";
+  item.style.opacity=n.is_read?"0.65":"1";
+
   item.textContent=(messages[n.event_type]||"Yeni bir bildirimin var.")
    +" "+new Date(n.created_at).toLocaleString("tr-TR");
+
+  item.addEventListener("click",async()=>{
+   const {error:updateError}=await db.from("notifications")
+    .update({is_read:true})
+    .eq("id",n.id);
+
+   if(updateError){
+    console.error(updateError);
+    alert("Bildirim güncellenemedi.");
+    return;
+   }
+
+   const targetId=n.comment_id
+    ? `comment-${n.comment_id}`
+    : `post-${n.post_id}`;
+
+   const target=document.getElementById(targetId)
+    ||document.getElementById(`post-${n.post_id}`);
+
+   if(target){
+    target.scrollIntoView({behavior:"smooth",block:"center"});
+    target.style.outline="2px solid #b68ad9";
+    setTimeout(()=>target.style.outline="",2000);
+   }
+
+   await loadNotifications();
+  });
+
   list.appendChild(item);
  });
 }
