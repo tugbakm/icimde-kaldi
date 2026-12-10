@@ -530,6 +530,13 @@ async function loadPosts(){
   style="width:100%;max-height:420px;object-fit:contain;border-radius:14px;margin:12px 0"
  >
 ` : ""}
+ ${post.sticker_url ? `
+ <img
+  src="${escapeHTML(post.sticker_url)}"
+  alt="Gönderiye eklenen sticker"
+  style="width:120px;height:120px;object-fit:contain;margin:10px 0"
+ >
+` : ""}
    <div class="reactions">${reactionHTML}</div>
    <div class="post-tools">
     <button class="report-btn" type="button" data-report="${post.id}">⚑ Şikâyet et</button>
