@@ -358,8 +358,11 @@ $("shareBtn").addEventListener("click",async()=>{
  const btn=$("shareBtn");
  btn.disabled=true;
  $("postStatus").textContent="Paylaşımın gönderiliyor...";
- const {error}=await db.from("posts").insert({content});
- btn.disabled=false;
+ const {error}=await db.from("posts").insert({
+  content,
+  author_id: currentUserId
+});
+btn.disabled=false;
 
  if(error){
   $("postStatus").textContent="Paylaşım gönderilemedi. Biraz sonra tekrar deneyelim.";
