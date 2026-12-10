@@ -413,24 +413,66 @@ $("shareBtn").addEventListener("click",async()=>{
  }
 
  const btn=$("shareBtn");
- btn.disabled=true;
- $("postStatus").textContent="Paylaşımın gönderiliyor...";
- const {error}=await db.from("posts").insert({
-  content,
-  author_id: currentUserId
-});
-btn.disabled=false;
+btn.disabled=true;
+$("postStatus").textContent="Paylaşımın gönderiliyor...";
 
- if(error){
-  $("postStatus").textContent="Paylaşım gönderilemedi. Biraz sonra tekrar deneyelim.";
-  console.error(error);
+let imageUrl=null;
+const photoFile=$("photoInput").files[0];
+
+if(photoFile){
+ const extension=photoFile.type==="image/png"?"png":
+  photoFile.type==="image/webp"?"webp":"jpg";
+
+ const path=`${currentUserId}/${crypto.randomUUID()}.${extension}`;
+
+ const {error:uploadError}=await db.storage
+  .from("hemhal-photos")
+  .upload(path,photoFile,{
+   contentType:photoFile.type,
+   upsert:false
+  });
+
+ if(uploadError){
+  btn.disabled=false;
+  $("postStatus").textContent="Fotoğraf yüklenemedi.";
+  console.error(uploadError);
   return;
  }
- setWait("hemhal-last-post");
- $("postInput").value="";
- $("counter").textContent="0 / 1000";
- $("postStatus").textContent="Paylaşımın Hemhal'e eklendi. 💜";
- await loadPosts();
+
+ const {data:urlData}=db.storage
+  .from("hemhal-photos")
+  .getPublicUrl(path);
+
+ imageUrl=urlData.publicUrl;
+}
+
+const {error}=await db.from("posts").insert({
+ content,
+ author_id:currentUserId,
+ image_url:imageUrl
+});
+
+btn.disabled=false;
+
+if(error){
+ $("postStatus").textContent="Paylaşım gönderilemedi.";
+ console.error(error);
+ return;
+}
+
+setWait("hemhal-last-post");
+$("postInput").value="";
+$("photoInput").value="";
+$("photoPreview").innerHTML="";
+
+if(selectedPhotoUrl){
+ URL.revokeObjectURL(selectedPhotoUrl);
+ selectedPhotoUrl=null;
+}
+
+$("counter").textContent="0 / 1000";
+$("postStatus").textContent="Paylaşımın Hemhal'e eklendi. 💜";
+await loadPosts();
 });
 
 $("posts").addEventListener("click",async event=>{
