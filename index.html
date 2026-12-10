@@ -585,8 +585,16 @@ $("moodButtons").addEventListener("click",async event=>{
  await loadMoods();
 });
 
-loadPosts();
-loadMoods();
+async function startHemhal(){
+  const ready = await initializeAnonymousUser();
+
+  if(!ready) return;
+
+  await loadPosts();
+  await loadMoods();
+}
+
+startHemhal();
 </script>
 </body>
 </html>
