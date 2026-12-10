@@ -12,6 +12,7 @@
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
 <style>
 :root{
  --bg:#fff0e8;--surface:#fff;--text:#493943;--muted:#927e88;
@@ -106,14 +107,74 @@ button:disabled{opacity:.55;cursor:not-allowed}
 }
 .post-tools{display:flex;justify-content:flex-end;margin-top:8px}
 .empty{text-align:center;padding:30px;color:var(--muted)}
-footer{text-align:center;color:var(--muted);font-size:12px;padding:28px 0}
+footer{text-align:center;color:var(--muted);font-size:12px;padding:28px 0;line-height:2}
+.footer-links{
+ display:flex;justify-content:center;flex-wrap:wrap;
+ gap:8px 17px;margin-top:10px;
+}
+.footer-links button{
+ border:0;background:transparent;color:var(--muted);
+ padding:3px;font-size:12px;text-decoration:underline;
+ text-underline-offset:3px;
+}
+.footer-links button:hover{color:var(--primary)}
+
+/* BİLGİ SAYFALARI */
+.info-overlay{
+ display:none;position:fixed;inset:0;z-index:1000;
+ background:#211f2ab8;padding:20px;
+ overflow-y:auto;
+ align-items:center;justify-content:center;
+}
+.info-overlay.open{display:flex}
+.info-modal{
+ position:relative;width:100%;max-width:650px;max-height:90vh;
+ overflow-y:auto;background:var(--surface);color:var(--text);
+ border:1px solid var(--border);border-radius:22px;
+ padding:28px;box-shadow:0 15px 50px #0003;
+}
+.info-modal h2{margin:0 35px 20px 0;color:var(--primary)}
+.info-modal h3{font-size:16px;margin:22px 0 7px}
+.info-modal p,.info-modal li{
+ font-size:14px;line-height:1.75;color:var(--text);
+}
+.info-modal ul{padding-left:22px}
+.info-close{
+ position:absolute;right:17px;top:15px;
+ width:35px;height:35px;border:1px solid var(--border);
+ border-radius:50%;background:var(--bg);color:var(--text);
+ font-size:20px;
+}
+.info-content{display:none}
+.info-content.active{display:block}
+.info-email{color:var(--primary);font-weight:700;overflow-wrap:anywhere}
+
+/* HEMHAL REKLAM ALANLARI */
+.ad-slot{
+ display:none;
+ width:100%;
+ min-height:100px;
+ margin:20px 0;
+ padding:15px;
+ border:1px solid var(--border);
+ border-radius:18px;
+ background:var(--surface);
+ text-align:center;
+ overflow:hidden;
+}
+.ad-inline{margin:18px 0}
+.ad-bottom{margin:25px 0}
+
 @media(max-width:480px){
  .hero h1{font-size:29px}.card{padding:17px}
  .moods{gap:5px}.mood small{font-size:10px}
  .form-bottom{align-items:flex-end}
+ .info-overlay{padding:10px}
+ .info-modal{padding:22px 18px;max-height:94vh}
 }
 </style>
 </head>
+
 <body>
 <div class="container">
 <header>
@@ -125,7 +186,8 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:28px 0}
   <button class="small-btn" id="themeToggle" type="button">🌙 Koyu tema</button>
  </div>
 </header>
- <div id="notificationPanel" class="card" style="display:none">
+
+<div id="notificationPanel" class="card" style="display:none">
  <h3 class="section-title">🔔 Bildirimlerin</h3>
  <div id="notificationList">
   <p class="muted">Bildirimler yükleniyor...</p>
@@ -141,25 +203,19 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:28px 0}
  <h2 class="section-title">💭 İçinden geçenleri paylaş</h2>
  <p class="muted">İsmini vermeden, içinden geldiği gibi yaz.</p>
  <textarea id="postInput" maxlength="1000" placeholder="Bugün içinden neler geçiyor?"></textarea>
+
  <div class="photo-upload">
- <label for="photoInput">📷 Fotoğraf ekle</label>
- <input
-  type="file"
-  id="photoInput"
-  accept="image/jpeg,image/png,image/webp"
- >
- <div id="photoPreview"></div>
+  <label for="photoInput">📷 Fotoğraf ekle</label>
+  <input type="file" id="photoInput" accept="image/jpeg,image/png,image/webp">
+  <div id="photoPreview"></div>
+
   <div class="sticker-upload">
- <label for="stickerInput">✨ Sticker koleksiyonum</label>
- <input
-  type="file"
-  id="stickerInput"
-  accept="image/webp,image/png,image/gif"
-  multiple
- >
- <div id="stickerGallery"></div>
-</div>
-</div>
+   <label for="stickerInput">✨ Sticker koleksiyonum</label>
+   <input type="file" id="stickerInput" accept="image/webp,image/png,image/gif" multiple>
+   <div id="stickerGallery"></div>
+  </div>
+ </div>
+
  <div class="form-bottom">
   <span class="counter" id="counter">0 / 1000</span>
   <button class="primary" id="shareBtn" type="button">Anonim paylaş</button>
@@ -185,67 +241,222 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:28px 0}
  <h2 class="section-title" style="margin:30px 4px 5px">💌 Birilerinin içinden geçenler</h2>
  <p class="muted" style="margin:0 4px 15px">Belki bir cümle sana da iyi gelir.</p>
  <div id="posts"><div class="empty">Paylaşımlar yükleniyor...</div></div>
+
+ <!-- GÖNDERİLERİN ALTINDAKİ REKLAM ALANI -->
+ <div id="bottomAd" class="ad-slot ad-bottom"></div>
 </section>
 
-<footer>Hemhal · Nazik ol. Yargılamadan oku, destekle. 💜</footer>
+<footer>
+ <div>Hemhal · Nazik ol. Yargılamadan oku, destekle. 💜</div>
+ <div class="footer-links">
+  <button type="button" onclick="openInfo('privacy')">Gizlilik Politikası</button>
+  <button type="button" onclick="openInfo('terms')">Kullanım Koşulları</button>
+  <button type="button" onclick="openInfo('about')">Hakkımızda</button>
+  <button type="button" onclick="openInfo('contact')">İletişim</button>
+ </div>
+ <div style="margin-top:12px">© 2026 Hemhal</div>
+</footer>
+</div>
+
+<!-- BİLGİ PENCERELERİ -->
+<div class="info-overlay" id="infoOverlay" onclick="if(event.target===this)closeInfo()">
+ <div class="info-modal" role="dialog" aria-modal="true" aria-labelledby="infoTitle">
+  <button class="info-close" type="button" onclick="closeInfo()" aria-label="Kapat">×</button>
+
+  <section class="info-content" id="info-privacy">
+   <h2 id="infoTitle">Gizlilik Politikası</h2>
+   <p><strong>Son güncelleme:</strong> 10 Aralık 2026</p>
+
+   <p>Hemhal olarak kullanıcılarımızın gizliliğine önem veriyoruz. Bu politika, Hemhal'i kullandığında hangi bilgilerin işlenebileceğini ve bunların nasıl kullanıldığını açıklamak amacıyla hazırlanmıştır.</p>
+
+   <h3>1. Hangi bilgileri işliyoruz?</h3>
+   <p>Hemhal'de paylaşım yapabilmen, yorum yazabilmen ve diğer özellikleri kullanabilmen için bazı veriler işlenir. Bunlar şunları içerebilir:</p>
+   <ul>
+    <li>Paylaştığın yazılar ve yorumlar.</li>
+    <li>Eklediğin fotoğraflar ve stickerlar.</li>
+    <li>Gönderilere verdiğin tepkiler ve yorum beğenileri.</li>
+    <li>Günlük ruh hâli seçimlerin.</li>
+    <li>Bildirimlerle ilgili bilgiler.</li>
+    <li>Uygulamanın çalışması için kullanılan anonim hesap kimliği.</li>
+   </ul>
+
+   <h3>2. Anonimlik hakkında</h3>
+   <p>Hemhal'de diğer kullanıcılara gerçek adını göstermen istenmez. Ancak anonim kullanım, hiçbir teknik verinin işlenmediği anlamına gelmez. Uygulamanın çalışması için Supabase üzerinden anonim kullanıcı kimliği ve içerik verileri işlenebilir.</p>
+   <p>Bu nedenle paylaşımlarında gerçek adını, telefon numaranı, adresini, okulunu veya seni tanımlayabilecek başka özel bilgileri kullanmamanı öneriyoruz.</p>
+
+   <h3>3. Bilgileri hangi amaçlarla kullanıyoruz?</h3>
+   <ul>
+    <li>Paylaşımları ve yorumları platformda göstermek.</li>
+    <li>Tepkileri, beğenileri ve ruh hâli seçimlerini kaydetmek.</li>
+    <li>Bildirim özelliklerini çalıştırmak.</li>
+    <li>Spam ve uygunsuz kullanımları azaltmaya yardımcı olmak.</li>
+    <li>Hemhal'in işleyişini ve kullanıcı deneyimini geliştirmek.</li>
+   </ul>
+
+   <h3>4. Üçüncü taraf hizmetler</h3>
+   <p>Hemhal'in çalışması için Supabase altyapısından ve bazı dosyaların yüklenmesi için jsDelivr gibi üçüncü taraf hizmetlerden yararlanılabilir. Bu hizmetlerin kendi gizlilik ve kullanım politikaları da geçerlidir.</p>
+
+   <h3>5. Cihazında saklanan bilgiler</h3>
+   <p>Koyu tema tercihin, bazı tercihlerin ve tekrar eden işlemleri sınırlandırmaya yardımcı olan ziyaretçi bilgileri tarayıcının yerel depolama alanında (localStorage) saklanabilir. Tarayıcı verilerini temizlemek bu bilgileri silebilir.</p>
+
+   <h3>6. Reklamlar ve çerezler</h3>
+   <p>Hemhal'de reklam gösterimi etkinleştirildiğinde reklam sağlayıcıları çerezler veya benzer teknolojiler kullanabilir. Reklam hizmetleri devreye alınmadan önce bu politika, kullanılan gerçek reklam teknolojilerine ve ilgili yasal gerekliliklere göre güncellenecektir.</p>
+
+   <h3>7. Veri güvenliği ve saklama</h3>
+   <p>Verilerin korunması için kullanılan altyapının sunduğu güvenlik özelliklerinden yararlanılır. Bununla birlikte internet üzerinden gerçekleştirilen hiçbir aktarım veya saklama yöntemi için mutlak güvenlik garantisi verilemez. Verilerin saklanma süresi kullanılan altyapıya ve platformun işleyişine bağlıdır.</p>
+
+   <h3>8. İletişim</h3>
+   <p>Gizlilik politikası hakkında soruların için bizimle şu adresten iletişime geçebilirsin:</p>
+   <p><a class="info-email" href="mailto:tugbakaramehmet.07@gmail.com">tugbakaramehmet.07@gmail.com</a></p>
+  </section>
+
+  <section class="info-content" id="info-terms">
+   <h2 id="infoTitleTerms">Kullanım Koşulları</h2>
+   <p><strong>Son güncelleme:</strong> 10 Aralık 2026</p>
+
+   <p>Hemhal'i kullanarak aşağıdaki koşullara uygun davranmayı kabul etmiş olursun. Amacımız herkesin kendini rahatça ifade edebildiği, saygılı ve destekleyici bir ortam oluşturmaktır.</p>
+
+   <h3>1. Saygılı iletişim</h3>
+   <p>Diğer kullanıcılarla iletişiminde nazik ve saygılı olmalısın. Hakaret, tehdit, zorbalık, nefret söylemi, taciz ve başkalarını hedef alan içeriklere izin verilmez.</p>
+
+   <h3>2. Paylaşılan içerikler</h3>
+   <p>Paylaştığın yazı, yorum, fotoğraf ve stickerların sorumluluğu sana aittir. Başkasına ait içerikleri gerekli izinlere sahip olmadan paylaşmamalısın.</p>
+
+   <h3>3. Yasaklı kullanımlar</h3>
+   <ul>
+    <li>Başkalarının kişisel bilgilerini izinsiz paylaşmak.</li>
+    <li>Spam, reklam veya yanıltıcı içerik göndermek.</li>
+    <li>Tehdit, hakaret veya ayrımcı ifadeler kullanmak.</li>
+    <li>Yasa dışı faaliyetleri teşvik eden içerikler paylaşmak.</li>
+    <li>Platformun çalışmasını bozmayı veya diğer kullanıcıları rahatsız etmeyi amaçlayan davranışlarda bulunmak.</li>
+   </ul>
+
+   <h3>4. Anonim kullanım</h3>
+   <p>Hemhal anonim paylaşım amacıyla tasarlanmıştır. Ancak anonimlik, kullanıcıların paylaşımlarından doğan sorumluluklarını ortadan kaldırmaz. Kendini veya başkalarını tanımlayabilecek bilgileri paylaşmamalısın.</p>
+
+   <h3>5. Şikâyet ve moderasyon</h3>
+   <p>Uygunsuz olduğunu düşündüğün paylaşımları şikâyet edebilirsin. Bildirimler değerlendirilerek gerekli görülen durumlarda içeriklerin kaldırılması veya ilgili kullanımın sınırlandırılması için işlem yapılabilir.</p>
+
+   <h3>6. Hizmetin sürekliliği</h3>
+   <p>Hemhal'i geliştirmek, güncellemek veya teknik nedenlerle geçici olarak erişime kapatmak gerekebilir. Hizmetin kesintisiz veya hatasız çalışacağı garanti edilmez.</p>
+
+   <h3>7. Koşullardaki değişiklikler</h3>
+   <p>Kullanım koşulları ihtiyaç duyuldukça güncellenebilir. Güncel metin bu sayfada yayımlanır.</p>
+
+   <h3>8. İletişim</h3>
+   <p>Kullanım koşullarıyla ilgili sorularını <a class="info-email" href="mailto:tugbakaramehmet.07@gmail.com">tugbakaramehmet.07@gmail.com</a> adresine iletebilirsin.</p>
+  </section>
+
+  <section class="info-content" id="info-about">
+   <h2 id="infoTitleAbout">Hakkımızda</h2>
+
+   <p>Hemhal, bazen insanın içinde birikenleri kelimelere dökmeye, bazen de başkasının cümlelerinde kendinden bir parça bulmaya ihtiyaç duyduğu fikriyle ortaya çıktı.</p>
+
+   <p>Burada ismini vermeden içinden geçenleri paylaşabilir, başkalarının yazdıklarını okuyabilir ve küçük bir tepkiyle bile birine yalnız olmadığını hissettirebilirsin.</p>
+
+   <h3>Amacımız</h3>
+   <p>İnsanların yargılanma korkusu yaşamadan kendilerini ifade edebilecekleri, birbirlerini dinleyebilecekleri ve destekleyebilecekleri sıcak bir dijital alan oluşturmak.</p>
+
+   <h3>Hemhal'de neler yapabilirsin?</h3>
+   <ul>
+    <li>Anonim olarak yazı paylaşabilirsin.</li>
+    <li>Başkalarının paylaşımlarına yorum yapabilirsin.</li>
+    <li>Bir gönderiye destek ve anlayış tepkisi bırakabilirsin.</li>
+    <li>Fotoğraf ve sticker ekleyebilirsin.</li>
+    <li>Günün ruh hâlini paylaşabilirsin.</li>
+   </ul>
+
+   <p><strong>Hemhal:</strong> Birbirimize iyi gelelim. 💜</p>
+  </section>
+
+  <section class="info-content" id="info-contact">
+   <h2 id="infoTitleContact">İletişim</h2>
+
+   <p>Hemhal hakkında görüş, öneri veya destek taleplerini bize iletebilirsin.</p>
+
+   <h3>E-posta</h3>
+   <p><a class="info-email" href="mailto:tugbakaramehmet.07@gmail.com">tugbakaramehmet.07@gmail.com</a></p>
+
+   <p>Mesajında konuyu kısaca belirtmen, sana daha iyi yardımcı olabilmemize katkı sağlar.</p>
+
+   <p>Hemhal'e katkıda bulunduğun için teşekkür ederiz. 💜</p>
+  </section>
+ </div>
 </div>
 
 <script>
-/* BURAYA KENDİ SUPABASE BİLGİLERİNİ YERLEŞTİR */
+function openInfo(page){
+ const overlay=document.getElementById("infoOverlay");
+
+ document.querySelectorAll(".info-content").forEach(section=>{
+  section.classList.remove("active");
+ });
+
+ const selected=document.getElementById("info-"+page);
+
+ if(!selected)return;
+
+ selected.classList.add("active");
+ overlay.classList.add("open");
+ document.body.style.overflow="hidden";
+}
+
+function closeInfo(){
+ document.getElementById("infoOverlay").classList.remove("open");
+ document.body.style.overflow="";
+}
+
+document.addEventListener("keydown",event=>{
+ if(event.key==="Escape")closeInfo();
+});
+
 const SUPABASE_URL = "https://vbsillukmukljwrecgud.supabase.co";
 const SUPABASE_KEY = "sb_publishable_0vFwO5u99Oycr40RgVetGQ_OnFYSVEC";
 
 const db = window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
- let currentUserId = null;
+let currentUserId = null;
 
 async function initializeAnonymousUser(){
-  const { data: sessionData, error: sessionError } =
-    await db.auth.getSession();
+ const {data:sessionData,error:sessionError}=await db.auth.getSession();
 
-  if(sessionError){
-    console.error("Oturum kontrolü:", sessionError);
-    return false;
-  }
+ if(sessionError){
+  console.error("Oturum kontrolü:",sessionError);
+  return false;
+ }
 
-  if(sessionData.session){
-    currentUserId = sessionData.session.user.id;
-    return true;
-  }
-
-  const { data, error } = await db.auth.signInAnonymously();
-
-  if(error){
-    console.error("Anonim giriş hatası:", error);
-    alert("Hemhal'e bağlanırken bir sorun oluştu. Sayfayı yenileyebilirsin.");
-    return false;
-  }
-
-  currentUserId = data.user.id;
+ if(sessionData.session){
+  currentUserId=sessionData.session.user.id;
   return true;
+ }
+
+ const {data,error}=await db.auth.signInAnonymously();
+
+ if(error){
+  console.error("Anonim giriş hatası:",error);
+  alert("Hemhal'e bağlanırken bir sorun oluştu. Sayfayı yenileyebilirsin.");
+  return false;
+ }
+
+ currentUserId=data.user.id;
+ return true;
 }
 
-const moods={
- happy:"😊",calm:"😌",sad:"😔",anxious:"🥺",tired:"😴"
-};
-const moodNames={
- happy:"Mutlu",calm:"Sakin",sad:"Üzgün",anxious:"Kaygılı",tired:"Yorgun"
-};
+const moods={happy:"😊",calm:"😌",sad:"😔",anxious:"🥺",tired:"😴"};
+const moodNames={happy:"Mutlu",calm:"Sakin",sad:"Üzgün",anxious:"Kaygılı",tired:"Yorgun"};
+
 const reactions={
  understand:"💗 Anlıyorum",
  not_alone:"🫂 Yalnız değilsin",
  with_you:"🤍 Yanındayım"
 };
-const reportReasons={
- spam:"Spam veya reklam",
- inappropriate:"Uygunsuz içerik",
- personal_info:"Kişisel bilgi",
- other:"Diğer"
-};
+
 const $=id=>document.getElementById(id);
+
 const today=()=>{
  const d=new Date();
  return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`;
 };
+
 const escapeHTML=value=>String(value??"").replace(/[&<>"']/g,c=>({
  "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#039;"
 }[c]));
@@ -259,20 +470,25 @@ function visitorId(){
  }
  return id;
 }
+
 function reactionKey(postId,type){
  return `hemhal-reacted-${postId}-${type}`;
 }
+
 function formatDate(value){
  if(!value)return "";
  return new Date(value).toLocaleString("tr-TR",{dateStyle:"medium",timeStyle:"short"});
 }
+
 function waitRemaining(key,seconds){
  const last=Number(localStorage.getItem(key)||0);
  return Math.max(0,seconds-Math.floor((Date.now()-last)/1000));
 }
+
 function setWait(key){
  localStorage.setItem(key,String(Date.now()));
 }
+
 function waitMessage(seconds){
  return `Biraz yavaşlayalım. ${seconds} saniye sonra tekrar deneyebilirsin.`;
 }
@@ -282,7 +498,8 @@ $("postInput").addEventListener("input",()=>{
 });
 
 let selectedPhotoUrl=null;
- let selectedStickerPath=null;
+let selectedStickerPath=null;
+
 async function loadMyStickers(){
  const gallery=$("stickerGallery");
  gallery.innerHTML="Yükleniyor...";
@@ -327,8 +544,8 @@ async function loadMyStickers(){
   button.addEventListener("click",()=>{
    selectedStickerPath=
     selectedStickerPath===sticker.storage_path
-     ? null
-     : sticker.storage_path;
+     ?null
+     :sticker.storage_path;
 
    gallery.querySelectorAll("button").forEach(b=>{
     b.style.borderColor="transparent";
@@ -342,7 +559,8 @@ async function loadMyStickers(){
   gallery.appendChild(button);
  }
 }
- async function publishSelectedSticker(){
+
+async function publishSelectedSticker(){
  if(!selectedStickerPath)return null;
 
  const {data:file,error:downloadError}=await db.storage
@@ -358,10 +576,7 @@ async function loadMyStickers(){
 
  const {error:uploadError}=await db.storage
   .from("hemhal-shared-stickers")
-  .upload(path,file,{
-   contentType:file.type,
-   upsert:false
-  });
+  .upload(path,file,{contentType:file.type,upsert:false});
 
  if(uploadError)throw uploadError;
 
@@ -371,6 +586,7 @@ async function loadMyStickers(){
 
  return urlData.publicUrl;
 }
+
 $("stickerInput").addEventListener("change",async()=>{
  const files=Array.from($("stickerInput").files||[]);
 
@@ -389,10 +605,7 @@ $("stickerInput").addEventListener("change",async()=>{
 
   const {error:uploadError}=await db.storage
    .from("hemhal-stickers")
-   .upload(path,file,{
-    contentType:file.type,
-    upsert:false
-   });
+   .upload(path,file,{contentType:file.type,upsert:false});
 
   if(uploadError){
    console.error(uploadError);
@@ -401,10 +614,7 @@ $("stickerInput").addEventListener("change",async()=>{
   }
 
   const {error:insertError}=await db.from("user_stickers")
-   .insert({
-    user_id:currentUserId,
-    storage_path:path
-   });
+   .insert({user_id:currentUserId,storage_path:path});
 
   if(insertError){
    console.error(insertError);
@@ -457,6 +667,7 @@ $("themeToggle").addEventListener("click",()=>{
  localStorage.setItem("hemhal-dark",dark?"1":"0");
  $("themeToggle").textContent=dark?"☀️ Açık tema":"🌙 Koyu tema";
 });
+
 if(localStorage.getItem("hemhal-dark")==="1"){
  document.body.classList.add("dark");
  $("themeToggle").textContent="☀️ Açık tema";
@@ -472,12 +683,14 @@ async function loadPosts(){
   console.error(error);
   return;
  }
+
  if(!data||!data.length){
   area.innerHTML='<div class="empty">Henüz paylaşım yok. İlk paylaşımı sen yapabilirsin. 💜</div>';
   return;
  }
 
  const ids=data.map(p=>p.id);
+
  const [commentsResult,reactionsResult]=await Promise.all([
   db.from("comments").select("*").in("post_id",ids).order("created_at",{ascending:true}),
   db.from("reactions").select("*").in("post_id",ids)
@@ -489,27 +702,34 @@ async function loadPosts(){
  const comments=commentsResult.data||[];
  const allReactions=reactionsResult.data||[];
  const commentIds=comments.map(c=>c.id).filter(id=>id!==undefined&&id!==null);
+
  let commentLikes=[];
+
  if(commentIds.length){
   const likesResult=await db.from("comment_likes")
    .select("comment_id,visitor_id").in("comment_id",commentIds);
+
   if(likesResult.error)console.error("Yorum beğenileri:",likesResult.error);
   else commentLikes=likesResult.data||[];
  }
+
  const currentVisitor=visitorId();
 
- area.innerHTML=data.map(post=>{
+ area.innerHTML=data.map((post,index)=>{
   const pc=comments.filter(c=>String(c.post_id)===String(post.id));
   const pr=allReactions.filter(r=>String(r.post_id)===String(post.id));
   const counts={};
+
   Object.keys(reactions).forEach(type=>{
    counts[type]=pr.filter(r=>r.reaction_type===type).length;
   });
+
   const oldSupport=Number(post.support_count||0);
 
   const reactionHTML=Object.entries(reactions).map(([type,label])=>{
    const already=localStorage.getItem(reactionKey(post.id,type))==="1";
    const count=counts[type]+(type==="not_alone"?oldSupport:0);
+
    return `<button class="react" type="button" data-post="${post.id}" data-type="${type}" ${already?"disabled":""}>
     ${label} · <span id="count-${post.id}-${type}">${count}</span>
    </button>`;
@@ -518,6 +738,7 @@ async function loadPosts(){
   const commentHTML=pc.map(c=>{
    const likes=commentLikes.filter(l=>String(l.comment_id)===String(c.id));
    const liked=likes.some(l=>l.visitor_id===currentVisitor);
+
    return `<div class="comment-row" id="comment-${c.id}">
     <div class="comment">${escapeHTML(c.content)}</div>
     <button class="comment-like ${liked?"liked":""}" type="button"
@@ -529,145 +750,161 @@ async function loadPosts(){
   return `<article class="card post" id="post-${post.id}">
    <div class="post-date">${escapeHTML(formatDate(post.created_at))}</div>
    <div class="post-content">${escapeHTML(post.content)}</div>
+
    ${post.image_url ? `
- <img
-  src="${escapeHTML(post.image_url)}"
-  alt="Gönderiye eklenen fotoğraf"
-  loading="lazy"
-  style="width:100%;max-height:420px;object-fit:contain;border-radius:14px;margin:12px 0"
- >
-` : ""}
- ${post.sticker_url ? `
- <img
-  src="${escapeHTML(post.sticker_url)}"
-  alt="Gönderiye eklenen sticker"
-  style="width:120px;height:120px;object-fit:contain;margin:10px 0"
- >
-` : ""}
+    <img src="${escapeHTML(post.image_url)}"
+     alt="Gönderiye eklenen fotoğraf"
+     loading="lazy"
+     style="width:100%;max-height:420px;object-fit:contain;border-radius:14px;margin:12px 0">
+   ` : ""}
+
+   ${post.sticker_url ? `
+    <img src="${escapeHTML(post.sticker_url)}"
+     alt="Gönderiye eklenen sticker"
+     style="width:120px;height:120px;object-fit:contain;margin:10px 0">
+   ` : ""}
+
    <div class="reactions">${reactionHTML}</div>
+
    <div class="post-tools">
     <button class="report-btn" type="button" data-report="${post.id}">⚑ Şikâyet et</button>
    </div>
+
    <div class="comment-area">
     <strong style="font-size:13px" id="comment-title-${post.id}">💬 Yorumlar (${pc.length})</strong>
     <div class="comment-list" id="comments-${post.id}">${commentHTML||'<p class="muted">Henüz yorum yok.</p>'}</div>
+
     <form class="comment-form" data-post="${post.id}">
      <input maxlength="1000" required placeholder="Güzel bir şey söyle..." aria-label="Yorum yaz">
      <button type="submit">Gönder</button>
     </form>
+
     <div class="status" id="comment-status-${post.id}"></div>
    </div>
-  </article>`;
+  </article>
+
+  ${(index+1)%5===0 ? '<div class="ad-slot ad-inline"></div>' : ''}`;
  }).join("");
 }
 
 $("shareBtn").addEventListener("click",async()=>{
  const content=$("postInput").value.trim();
+
  if(!content){
   $("postStatus").textContent="Önce paylaşmak istediğin şeyi yaz.";
   return;
  }
+
  if(content.length>1000){
   $("postStatus").textContent="Paylaşımın en fazla 1000 karakter olabilir.";
   return;
  }
+
  const remaining=waitRemaining("hemhal-last-post",30);
+
  if(remaining>0){
   $("postStatus").textContent=waitMessage(remaining);
   return;
  }
 
  const btn=$("shareBtn");
-btn.disabled=true;
-$("postStatus").textContent="Paylaşımın gönderiliyor...";
+ btn.disabled=true;
+ $("postStatus").textContent="Paylaşımın gönderiliyor...";
 
-let imageUrl=null;
-const photoFile=$("photoInput").files[0];
+ let imageUrl=null;
+ const photoFile=$("photoInput").files[0];
 
-if(photoFile){
- const extension=photoFile.type==="image/png"?"png":
-  photoFile.type==="image/webp"?"webp":"jpg";
+ if(photoFile){
+  const extension=photoFile.type==="image/png"?"png":
+   photoFile.type==="image/webp"?"webp":"jpg";
 
- const path=`${currentUserId}/${crypto.randomUUID()}.${extension}`;
+  const path=`${currentUserId}/${crypto.randomUUID()}.${extension}`;
 
- const {error:uploadError}=await db.storage
-  .from("hemhal-photos")
-  .upload(path,photoFile,{
-   contentType:photoFile.type,
-   upsert:false
-  });
+  const {error:uploadError}=await db.storage
+   .from("hemhal-photos")
+   .upload(path,photoFile,{contentType:photoFile.type,upsert:false});
 
- if(uploadError){
+  if(uploadError){
+   btn.disabled=false;
+   $("postStatus").textContent="Fotoğraf yüklenemedi.";
+   console.error(uploadError);
+   return;
+  }
+
+  const {data:urlData}=db.storage
+   .from("hemhal-photos")
+   .getPublicUrl(path);
+
+  imageUrl=urlData.publicUrl;
+ }
+
+ let stickerUrl=null;
+
+ try{
+  stickerUrl=await publishSelectedSticker();
+ }catch(stickerError){
   btn.disabled=false;
-  $("postStatus").textContent="Fotoğraf yüklenemedi.";
-  console.error(uploadError);
+  $("postStatus").textContent="Sticker paylaşılırken hata oluştu.";
+  console.error(stickerError);
   return;
  }
 
- const {data:urlData}=db.storage
-  .from("hemhal-photos")
-  .getPublicUrl(path);
+ const {error}=await db.from("posts").insert({
+  content,
+  author_id:currentUserId,
+  image_url:imageUrl,
+  sticker_url:stickerUrl
+ });
 
- imageUrl=urlData.publicUrl;
-}
-
-let stickerUrl=null;
-
-try{
- stickerUrl=await publishSelectedSticker();
-}catch(stickerError){
  btn.disabled=false;
- $("postStatus").textContent="Sticker paylaşılırken hata oluştu.";
- console.error(stickerError);
- return;
-}
 
-const {error}=await db.from("posts").insert({
- content,
- author_id:currentUserId,
- image_url:imageUrl,
- sticker_url:stickerUrl
-});
+ if(error){
+  $("postStatus").textContent="Paylaşım gönderilemedi.";
+  console.error(error);
+  return;
+ }
 
-btn.disabled=false;
+ setWait("hemhal-last-post");
+ $("postInput").value="";
+ $("photoInput").value="";
+ $("photoPreview").innerHTML="";
 
-if(error){
- $("postStatus").textContent="Paylaşım gönderilemedi.";
- console.error(error);
- return;
-}
+ if(selectedPhotoUrl){
+  URL.revokeObjectURL(selectedPhotoUrl);
+  selectedPhotoUrl=null;
+ }
 
-setWait("hemhal-last-post");
-$("postInput").value="";
-$("photoInput").value="";
-$("photoPreview").innerHTML="";
+ selectedStickerPath=null;
+ document.querySelectorAll("#stickerGallery button").forEach(b=>{
+  b.style.borderColor="transparent";
+ });
 
-if(selectedPhotoUrl){
- URL.revokeObjectURL(selectedPhotoUrl);
- selectedPhotoUrl=null;
-}
+ $("counter").textContent="0 / 1000";
+ $("postStatus").textContent="Paylaşımın Hemhal'e eklendi. 💜";
 
-$("counter").textContent="0 / 1000";
-$("postStatus").textContent="Paylaşımın Hemhal'e eklendi. 💜";
-await loadPosts();
+ await loadPosts();
 });
 
 $("posts").addEventListener("click",async event=>{
  const commentLikeBtn=event.target.closest("button[data-comment-like]");
+
  if(commentLikeBtn&&!commentLikeBtn.disabled){
   const commentId=commentLikeBtn.dataset.commentLike;
   commentLikeBtn.disabled=true;
+
   const {error}=await db.from("comment_likes").insert({
    comment_id:commentId,
    visitor_id:visitorId(),
    actor_id:currentUserId
   });
+
   if(error){
    commentLikeBtn.disabled=false;
    console.error("Yorum beğenisi:",error);
    alert(error.code==="23505"?"Bu yorumu zaten beğenmişsin.":"Beğenin kaydedilemedi. Tekrar deneyelim.");
    return;
   }
+
   commentLikeBtn.classList.add("liked");
   const count=commentLikeBtn.querySelector("span");
   count.textContent=Number(count.textContent)+1;
@@ -676,19 +913,23 @@ $("posts").addEventListener("click",async event=>{
  }
 
  const btn=event.target.closest("button[data-type]");
+
  if(btn&&!btn.disabled){
   const postId=btn.dataset.post;
   const type=btn.dataset.type;
   const key=reactionKey(postId,type);
+
   if(localStorage.getItem(key)==="1")return;
 
   const remaining=waitRemaining("hemhal-last-reaction",5);
+
   if(remaining>0){
    alert(waitMessage(remaining));
    return;
   }
 
   btn.disabled=true;
+
   const {error}=await db.from("reactions").insert({
    post_id:postId,
    reaction_type:type,
@@ -704,20 +945,25 @@ $("posts").addEventListener("click",async event=>{
 
   localStorage.setItem(key,"1");
   setWait("hemhal-last-reaction");
+
   const count=$(`count-${postId}-${type}`);
   if(count)count.textContent=Number(count.textContent)+1;
   return;
  }
 
  const reportBtn=event.target.closest("button[data-report]");
+
  if(reportBtn){
   const postId=reportBtn.dataset.report;
   const key=`hemhal-reported-${postId}`;
+
   if(localStorage.getItem(key)==="1"){
    alert("Bu paylaşımı daha önce bildirmişsin.");
    return;
   }
+
   const remaining=waitRemaining("hemhal-last-report",30);
+
   if(remaining>0){
    alert(waitMessage(remaining));
    return;
@@ -726,22 +972,28 @@ $("posts").addEventListener("click",async event=>{
   const choice=prompt(
    "Şikâyet nedenin?\n1 - Spam veya reklam\n2 - Uygunsuz içerik\n3 - Kişisel bilgi\n4 - Diğer\n\n1, 2, 3 veya 4 yaz."
   );
+
   if(choice===null)return;
+
   const reasonMap={
    "1":"spam","2":"inappropriate","3":"personal_info","4":"other"
   };
+
   const reason=reasonMap[choice.trim()];
+
   if(!reason){
    alert("Lütfen 1, 2, 3 veya 4 seçeneklerinden birini gir.");
    return;
   }
 
   reportBtn.disabled=true;
+
   const {error}=await db.from("reports").insert({
    post_id:postId,
    reporter_id:visitorId(),
    reason
   });
+
   reportBtn.disabled=false;
 
   if(error){
@@ -749,6 +1001,7 @@ $("posts").addEventListener("click",async event=>{
    alert("Şikâyet gönderilemedi. Daha sonra tekrar deneyebilirsin.");
    return;
   }
+
   localStorage.setItem(key,"1");
   setWait("hemhal-last-report");
   alert("Bildirimin alındı. Teşekkür ederiz.");
@@ -758,17 +1011,21 @@ $("posts").addEventListener("click",async event=>{
 $("posts").addEventListener("submit",async event=>{
  const form=event.target.closest(".comment-form");
  if(!form)return;
+
  event.preventDefault();
 
  const input=form.querySelector("input");
  const content=input.value.trim();
+
  if(!content)return;
+
  if(content.length>1000){
   $(`comment-status-${form.dataset.post}`).textContent="Yorum en fazla 1000 karakter olabilir.";
   return;
  }
 
  const remaining=waitRemaining("hemhal-last-comment",15);
+
  if(remaining>0){
   $(`comment-status-${form.dataset.post}`).textContent=waitMessage(remaining);
   return;
@@ -780,12 +1037,13 @@ $("posts").addEventListener("submit",async event=>{
 
  const {data,error}=await db.from("comments")
   .insert({
-    post_id:postId,
-    content,
-    author_id: currentUserId
+   post_id:postId,
+   content,
+   author_id:currentUserId
   }).select().single();
 
  submit.disabled=false;
+
  if(error){
   $(`comment-status-${postId}`).textContent="Yorum gönderilemedi. Tekrar deneyelim.";
   console.error(error);
@@ -793,12 +1051,15 @@ $("posts").addEventListener("submit",async event=>{
  }
 
  setWait("hemhal-last-comment");
+
  const list=$(`comments-${postId}`);
  if(list.querySelector(".muted"))list.innerHTML="";
+
  const comment=document.createElement("div");
  comment.className="comment";
  comment.textContent=data.content;
  list.appendChild(comment);
+
  input.value="";
 
  const title=$(`comment-title-${postId}`);
@@ -818,11 +1079,13 @@ async function loadMoods(){
 
  const totals={};
  Object.keys(moods).forEach(m=>totals[m]=0);
+
  (data||[]).forEach(item=>{
   if(totals[item.mood]!==undefined)totals[item.mood]++;
  });
 
  const total=Object.values(totals).reduce((a,b)=>a+b,0);
+
  if(!total){
   $("moodResult").textContent="Bugünün rengini henüz birlikte seçmedik.";
   return;
@@ -830,11 +1093,14 @@ async function loadMoods(){
 
  const highest=Math.max(...Object.values(totals));
  const winner=Object.keys(totals).find(m=>totals[m]===highest);
+
  document.body.dataset.mood=winner;
+
  $("moodResult").textContent=
   `Bugün ${moodNames[winner]} ruh hâli önde ${moods[winner]} · ${total} kişi oy verdi.`;
 
  const voted=localStorage.getItem("hemhal-voted-"+today());
+
  if(voted){
   document.querySelectorAll(".mood").forEach(b=>{
    b.classList.toggle("selected",b.dataset.mood===voted);
@@ -848,12 +1114,14 @@ $("moodButtons").addEventListener("click",async event=>{
  if(!btn)return;
 
  const date=today();
+
  if(localStorage.getItem("hemhal-voted-"+date)){
   $("moodResult").textContent="Bugün ruh hâlini zaten seçtin. Yarın tekrar görüşelim. 💜";
   return;
  }
 
  document.querySelectorAll(".mood").forEach(b=>b.disabled=true);
+
  const {error}=await db.from("moods").insert({
   visitor_id:visitorId(),
   mood:btn.dataset.mood,
@@ -870,7 +1138,8 @@ $("moodButtons").addEventListener("click",async event=>{
  localStorage.setItem("hemhal-voted-"+date,btn.dataset.mood);
  await loadMoods();
 });
- async function loadNotifications(){
+
+async function loadNotifications(){
  const {data:{user}}=await db.auth.getUser();
  if(!user)return;
 
@@ -886,6 +1155,7 @@ $("moodButtons").addEventListener("click",async event=>{
 
  const notifications=data||[];
  const unread=notifications.filter(n=>!n.is_read).length;
+
  $("notificationCount").textContent=unread;
 
  const list=$("notificationList");
@@ -945,25 +1215,28 @@ $("moodButtons").addEventListener("click",async event=>{
 $("notificationBtn").addEventListener("click",async()=>{
  const panel=$("notificationPanel");
  const isOpen=panel.style.display!=="none";
+
  panel.style.display=isOpen?"none":"block";
 
- if(!isOpen) await loadNotifications();
+ if(!isOpen)await loadNotifications();
 });
 
 async function startHemhal(){
-  const ready = await initializeAnonymousUser();
+ const ready=await initializeAnonymousUser();
 
-  if(!ready) return;
+ if(!ready)return;
 
-  await loadPosts();
-  await loadMoods();
-  await loadNotifications();
-  await loadMyStickers();
+ await loadPosts();
+ await loadMoods();
+ await loadNotifications();
+ await loadMyStickers();
 }
 
 startHemhal();
- if ("serviceWorker" in navigator) {
-  navigator.serviceWorker.register("./sw.js").catch(err => console.error("SW hatası:", err));
+
+if("serviceWorker" in navigator){
+ navigator.serviceWorker.register("./sw.js")
+  .catch(err=>console.error("SW hatası:",err));
 }
 </script>
 </body>
