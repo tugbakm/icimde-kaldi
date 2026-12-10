@@ -275,6 +275,86 @@ $("postInput").addEventListener("input",()=>{
 });
 
 let selectedPhotoUrl=null;
+ async function loadMyStickers(){
+ const gallery=$("stickerGallery");
+ gallery.innerHTML="Yükleniyor...";
+
+ const {data,error}=await db.from("user_stickers")
+  .select("*")
+  .order("created_at",{ascending:false});
+
+ if(error){
+  console.error(error);
+  gallery.textContent="Stickerlar yüklenemedi.";
+  return;
+ }
+
+ gallery.innerHTML="";
+
+ for(const sticker of data||[]){
+  const {data:urlData,error:urlError}=await db.storage
+   .from("hemhal-stickers")
+   .createSignedUrl(sticker.storage_path,3600);
+
+  if(urlError)continue;
+
+  const img=document.createElement("img");
+  img.src=urlData.signedUrl;
+  img.alt="Kişisel sticker";
+  img.style.width="65px";
+  img.style.height="65px";
+  img.style.objectFit="contain";
+  img.style.margin="5px";
+  img.style.cursor="pointer";
+
+  gallery.appendChild(img);
+ }
+}
+
+$("stickerInput").addEventListener("change",async()=>{
+ const files=Array.from($("stickerInput").files||[]);
+
+ for(const file of files){
+  if(!["image/webp","image/png","image/gif"].includes(file.type)){
+   alert("Yalnızca WebP, PNG veya GIF sticker yükleyebilirsin.");
+   continue;
+  }
+
+  if(file.size>2*1024*1024){
+   alert("Her sticker en fazla 2 MB olabilir.");
+   continue;
+  }
+
+  const path=`${currentUserId}/${crypto.randomUUID()}`;
+
+  const {error:uploadError}=await db.storage
+   .from("hemhal-stickers")
+   .upload(path,file,{
+    contentType:file.type,
+    upsert:false
+   });
+
+  if(uploadError){
+   console.error(uploadError);
+   alert("Sticker yüklenemedi.");
+   continue;
+  }
+
+  const {error:insertError}=await db.from("user_stickers")
+   .insert({
+    user_id:currentUserId,
+    storage_path:path
+   });
+
+  if(insertError){
+   console.error(insertError);
+   alert("Sticker kaydedilemedi.");
+  }
+ }
+
+ $("stickerInput").value="";
+ await loadMyStickers();
+});
 
 $("photoInput").addEventListener("change",()=>{
  const file=$("photoInput").files[0];
