@@ -500,7 +500,11 @@ $("posts").addEventListener("submit",async event=>{
  submit.disabled=true;
 
  const {data,error}=await db.from("comments")
-  .insert({post_id:postId,content}).select().single();
+  .insert({
+    post_id:postId,
+    content,
+    author_id: currentUserId
+  }).select().single();
 
  submit.disabled=false;
  if(error){
