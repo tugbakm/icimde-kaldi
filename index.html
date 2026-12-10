@@ -264,6 +264,43 @@ $("postInput").addEventListener("input",()=>{
  $("counter").textContent=`${$("postInput").value.length} / 1000`;
 });
 
+let selectedPhotoUrl=null;
+
+$("photoInput").addEventListener("change",()=>{
+ const file=$("photoInput").files[0];
+ const preview=$("photoPreview");
+
+ preview.innerHTML="";
+ selectedPhotoUrl=null;
+
+ if(!file)return;
+
+ if(file.size>5*1024*1024){
+  alert("Fotoğraf en fazla 5 MB olabilir.");
+  $("photoInput").value="";
+  return;
+ }
+
+ if(!["image/jpeg","image/png","image/webp"].includes(file.type)){
+  alert("Yalnızca JPG, PNG veya WebP fotoğraf seçebilirsin.");
+  $("photoInput").value="";
+  return;
+ }
+
+ selectedPhotoUrl=URL.createObjectURL(file);
+
+ const img=document.createElement("img");
+ img.src=selectedPhotoUrl;
+ img.alt="Seçilen fotoğrafın önizlemesi";
+ img.style.maxWidth="180px";
+ img.style.maxHeight="180px";
+ img.style.objectFit="cover";
+ img.style.borderRadius="12px";
+ img.style.marginTop="10px";
+
+ preview.appendChild(img);
+});
+
 $("themeToggle").addEventListener("click",()=>{
  document.body.classList.toggle("dark");
  const dark=document.body.classList.contains("dark");
